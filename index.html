@@ -250,7 +250,7 @@ function compare(list){
 }
 
 function listPlan(){
-  const all=S.list.map(byKey).filter(Boolean);const items=all.filter(o=>active(o)&&storeOn(o.store));const gone=S.list.length-items.length;
+  const all=S.list.map(byKey).filter(Boolean);const items=all.filter(o=>active(o));const gone=S.list.length-items.length;
   const byStore={};let total=0,save=0,unk=0,noP=0;
   items.forEach(o=>{(byStore[o.store]=byStore[o.store]||[]).push(o);if(hasP(o))total+=tot(o);else noP++;if(saving(o)!=null)save+=saving(o);else unk++});
   return {items,byStore,total,save,unk,noP,gone};
@@ -312,7 +312,7 @@ function vLijstje(){
   const {items,byStore,total,save,unk,noP,gone}=listPlan();
   let html=`<div class="sub">${items.length} producten op je lijstje</div><h1>Slim combineren</h1>`;
   if(!items.length)return html+'<p class="empty">Je lijstje is leeg. Zet producten op je lijstje vanuit het overzicht.</p>';
-  if(gone)html+=`<div class="card meta" style="font-size:14px">${gone} product${gone>1?'en':''} van je lijstje ${gone>1?'zijn':'is'} niet meer in de aanbieding (of niet in je regio) en ${gone>1?'worden':'wordt'} niet meegeteld. <button class="btn ghost" id="cleanList" style="min-height:36px">Opruimen</button></div>`;
+  if(gone)html+=`<div class="card meta" style="font-size:14px">${gone} product${gone>1?'en':''} van je lijstje ${gone>1?'zijn':'is'} niet meer in de aanbieding en ${gone>1?'worden':'wordt'} niet meegeteld. <button class="btn ghost" id="cleanList" style="min-height:36px">Opruimen</button></div>`;
   html+=`<div class="hero"><div class="row"><span class="grow" style="font-weight:600">Totaal</span><span class="big">${eur(total)}</span></div><div style="font-size:14px;opacity:.9">${save>0?'<strong>Je bespaart '+eur(save)+(unk?' of meer':'')+'.</strong> ':''}${unk?'Van '+unk+' product'+(unk>1?'en':'')+' is de normale prijs onbekend. ':''}${esc(REG().note)}${noP?' Van '+noP+' product'+(noP>1?'en':'')+' staat de prijs nog niet in de bron; die tellen niet mee in het totaal.':''}</div></div>`;
   // goedkoper elders?
   const tips=[];
@@ -425,7 +425,7 @@ document.addEventListener('click',e=>{
   else if(el.id==='undo'){S.hidden=S.hidden.filter(x=>x!==lastHidden);$('#toast').hidden=true}
   else if(el.id==='unhide'){S.hidden=[]}
   else if(el.id==='clearList'){S.list=[];S.checked=[]}
-  else if(el.id==='cleanList'){S.list=S.list.filter(k=>{const o=byKey(k);return o&&active(o)&&storeOn(o.store)})}
+  else if(el.id==='cleanList'){S.list=S.list.filter(k=>{const o=byKey(k);return o&&active(o)})}
   else return;
   save();render();
 });
