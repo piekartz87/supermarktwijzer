@@ -236,7 +236,7 @@ function single(o){
   const per=d.n>1&&d.up!=null?' · '+eur(d.up)+'/st':'';
   return `<article class="card pc"><div class="row" style="align-items:flex-start;gap:10px">${ico(o,40)}<div class="grow">
   <button class="name" data-open="${esc(o.id)}">${esc(o.name)}</button>${isNew(o)?' <span class="b" style="background:var(--tag);color:#1B1F1A">Nieuw</span>':''}
-  <div class="meta">${badge(o)}${esc(lbl(o.store))}${o.unit?' · '+esc(o.unit):''}${u?' · '+u:''}${!started(o)?' · vanaf '+dfmt(o.from):''}${o.lp?' · <span class="b" style="background:#FFF1B8;color:#5A4500">Lidl Plus</span>':''}${fav(o)?' · <span class="fav">★ '+(rate(o)>=4?'favoriet':'voorkeursmerk')+'</span>':''}</div>
+  <div class="meta">${badge(o)}${esc(lbl(o.store))}${o.unit?' · '+esc(o.unit):''}${u?' · '+u:''}${!started(o)?' · vanaf '+dfmt(o.from):''}${o.alc!=null?' · '+nfmt(o.alc)+'% alc.':''}${o.ns?' · '+nsBadge(o.ns,true):''}${o.lp?' · <span class="b" style="background:#FFF1B8;color:#5A4500">Lidl Plus</span>':''}${fav(o)?' · <span class="fav">★ '+(rate(o)>=4?'favoriet':'voorkeursmerk')+'</span>':''}</div>
   <div class="pline"><span class="price">${priceTxt(o)}</span>${p>0?'<span class="pct">-'+p+'%</span>':''}${d.was?'<s class="meta">'+eur(d.was)+'</s>':''}</div>
   <div class="meta2">${o.mech?'<span class="deal">'+esc(o.mech)+per+'</span>':''}${o.mech&&s>0?' · ':''}${s>0?'<span class="save">bespaar '+eur(s)+'</span>':(o.mech?'':'<span>normale prijs onbekend</span>')}</div>
   </div>${addBtn(o)}</div></article>`;
@@ -358,6 +358,15 @@ function vInstellen(){
   <div class="meta">Je instellingen worden in deze browser bewaard.</div>`;
 }
 
+const NSC={A:['#038141','#fff'],B:['#85BB2F','#fff'],C:['#FECB02','#1B1F1A'],D:['#EE8100','#fff'],E:['#E63E11','#fff']};
+const nfmt=v=>String(v).replace('.',',');
+function nsBadge(l,small){const c=NSC[l]||['#999','#fff'];return `<span class="b" title="Nutri-Score ${l}" style="background:${c[0]};color:${c[1]};font-weight:700${small?'':';font-size:14px;padding:3px 9px'}">${small?'Nutri ':'Nutri-Score '}${l}</span>`}
+function nutCard(o){const n=o.nut;if(!n&&o.alc==null&&!o.ns)return '';
+  const row=(k,v,u,sub)=>v==null?'':`<tr><td style="padding:4px 0;${sub?'padding-left:14px;color:var(--muted)':''}">${k}</td><td style="text-align:right;padding:4px 0;${sub?'color:var(--muted)':'font-weight:600'}">${nfmt(v)} ${u}</td></tr>`;
+  const per=n&&n.per?String(n.per).replace(/gram/,'g').replace(/milliliter/,'ml'):'100 g';
+  return `<div class="card"><h2 style="margin:4px 0 8px">Voedingswaarden</h2>${o.ns?'<div style="margin-bottom:8px">'+nsBadge(o.ns)+'</div>':''}${o.alc!=null?`<div style="margin-bottom:8px;font-weight:600">Alcohol: ${nfmt(o.alc)}%</div>`:''}
+  ${n?`<div class="meta" style="margin-bottom:4px">Per ${esc(per)}</div><table style="width:100%;border-collapse:collapse;font-size:15px">${row('Energie',n.kcal,'kcal')}${row('Vet',n.vet,'g')}${row('waarvan verzadigd',n.verz,'g',1)}${row('Koolhydraten',n.kh,'g')}${row('waarvan suikers',n.suiker,'g',1)}${row('Vezels',n.vezel,'g')}${row('Eiwit',n.eiwit,'g')}${row('Zout',n.zout,'g')}</table>`:''}
+  <div class="meta" style="font-size:12px;margin-top:6px">Van de productpagina van ${esc(lbl(o.store))}${o.mech&&/^Alle |, | en | of /.test(o.name)?' (geldt voor het voorbeeldproduct)':''}.</div></div>`}
 function openSheet(id){
   const o=byId(id);if(!o)return;const r=rate(o),p=pct(o),u=perU(o),on=S.list.includes(pkey(o));
   $('#sheet').innerHTML=`<div class="sheet">
@@ -368,8 +377,9 @@ function openSheet(id){
   <div class="meta">${esc(o.store)}${o.unit?' · '+esc(o.unit):''}${u?' · '+u:''}</div>
   <div class="meta">Geldig ${dfmt(o.from)} t/m ${dfmt(o.to)}${o.weekend?' (weekendactie)':''}</div>
   <div style="margin-top:8px"><a href="${esc(srcUrl(o))}" target="_blank" rel="noopener" style="font-weight:600">${o.url?'Bekijk dit product bij '+esc(lbl(o.store)):'Controleer bij '+esc(lbl(o.store))} ↗</a>${o.url?'':'<div class="meta" style="font-size:12px">Opent de aanbiedingen of zoekpagina van de winkel</div>'}</div></div>${p>0?'<span class="pct">-'+p+'%</span>':''}</div></div>
+  ${nutCard(o)}
   <div class="card"><h2 style="margin:4px 0">Is deze goed?</h2>
-  <div class="meta" style="margin:6px 0 10px">Soort, keurmerken en herkomst van het etiket komen hier zodra de folder-agent de etiketten leest.</div>
+  <div style="height:6px"></div>
   <div class="meta" style="font-weight:600;margin-bottom:6px">Jouw oordeel</div>
   <div class="stars" role="group" aria-label="Jouw oordeel">${[1,2,3,4,5].map(n=>`<button data-rate="${esc(o.id)}|${n}" aria-label="${n} ster${n>1?'ren':''}" aria-pressed="${r===n}">${n<=r?'★':'☆'}</button>`).join('')}</div>
   <div class="meta" style="margin-top:6px">${r?'Je gaf '+r+' ster'+(r>1?'ren':'')+'. ':''}4 of 5 sterren: bovenaan als het weer in de aanbieding is. 1 ster: verdwijnt uit je overzicht.</div></div>

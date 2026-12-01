@@ -3599,7 +3599,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi128148/ah-geschrapte-worteltjes-grootverpakking",
-"img": "https://static.ah.nl/dam/product/AHI_4354523130313832353038?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_4354523130313832353038?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 33,
+"vet": 0.3,
+"verz": 0.1,
+"kh": 5.3,
+"suiker": 4.2,
+"vezel": 2.8,
+"eiwit": 0.8,
+"zout": 0.08
+}
 },
 {
 "id": "h2",
@@ -3614,7 +3626,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi129400/ah-avocado-eetrijp",
-"img": "https://static.ah.nl/dam/product/AHI_43545239393339323834?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_43545239393339323834?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 183,
+"vet": 18,
+"verz": 2.1,
+"kh": 1.8,
+"suiker": 0.5,
+"vezel": 3.1,
+"eiwit": 2,
+"zout": 0.03
+}
 },
 {
 "id": "h3",
@@ -3630,7 +3654,19 @@
 "to": "2026-12-06",
 "mech": "2 voor €4,99",
 "url": "https://www.ah.nl/producten/product/wi471641/ah-snoepgroente-tomaat",
-"img": "https://static.ah.nl/dam/product/AHI_43545239393033383533?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_43545239393033383533?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 31,
+"vet": 0.8,
+"verz": 0.1,
+"kh": 4,
+"suiker": 4,
+"vezel": 1.9,
+"eiwit": 0.9,
+"zout": 0
+}
 },
 {
 "id": "h4",
@@ -3693,7 +3729,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi4095/ah-spruitjes",
-"img": "https://static.ah.nl/dam/product/AHI_4354523130313835353032?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_4354523130313835353032?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 45,
+"vet": 0.7,
+"verz": 0.1,
+"kh": 5.2,
+"suiker": 1.4,
+"vezel": 4.1,
+"eiwit": 2.3,
+"zout": 0.03
+}
 },
 {
 "id": "h8",
@@ -3708,7 +3756,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi123864/ah-tasty-tom-trostomaten",
-"img": "https://static.ah.nl/dam/product/AHI_5631474767714b6553642d7946455255663239336f51?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_5631474767714b6553642d7946455255663239336f51?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 22,
+"vet": 0.5,
+"verz": 0.1,
+"kh": 3,
+"suiker": 2.8,
+"vezel": 1.2,
+"eiwit": 0.7,
+"zout": 0
+}
 },
 {
 "id": "h9",
@@ -3723,7 +3783,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi4178/ah-bleekselderij",
-"img": "https://static.ah.nl/dam/product/AHI_4354523130323031353439?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_4354523130323031353439?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 14,
+"vet": 0,
+"verz": 0,
+"kh": 2,
+"suiker": 1,
+"vezel": 1.1,
+"eiwit": 1,
+"zout": 0.15
+}
 },
 {
 "id": "h10",
@@ -3771,7 +3843,19 @@
 "to": "2026-12-06",
 "mech": "1+1 gratis",
 "url": "https://www.ah.nl/producten/product/wi94782/ah-mandarijnen",
-"img": "https://static.ah.nl/dam/product/AHI_66667448393941685341694c736a5342796f66317477?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_66667448393941685341694c736a5342796f66317477?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 45,
+"vet": 0.1,
+"verz": 0,
+"kh": 9.9,
+"suiker": 8.2,
+"vezel": 0.9,
+"eiwit": 0.7,
+"zout": 0
+}
 },
 {
 "id": "h13",
@@ -3818,7 +3902,8 @@
 "to": "2026-12-06",
 "mech": "2 voor €2,99",
 "url": "https://www.ah.nl/producten/product/wi93224/ah-mango",
-"img": "https://static.ah.nl/dam/product/AHI_75376b2d46425368526c4334344e58722d7a55445767?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_75376b2d46425368526c4334344e58722d7a55445767?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A"
 },
 {
 "id": "h16",
@@ -3865,7 +3950,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi129242/ah-groene-kiwi-s",
-"img": "https://static.ah.nl/dam/product/AHI_43545239393339353231?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_43545239393339353231?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 59,
+"vet": 0.8,
+"verz": 0.2,
+"kh": 11,
+"suiker": 10,
+"vezel": 2.3,
+"eiwit": 0.9,
+"zout": 0
+}
 },
 {
 "id": "h19",
@@ -3881,7 +3978,8 @@
 "to": "2026-12-06",
 "mech": "2 voor €4,00",
 "url": "https://www.ah.nl/producten/product/wi571711/ah-ananas-eetrijp",
-"img": "https://static.ah.nl/dam/product/AHI_764144494a77423252764f514b676d654d7a6d746351?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_764144494a77423252764f514b676d654d7a6d746351?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A"
 },
 {
 "id": "h20",
@@ -4056,7 +4154,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi4011/ah-rundergehakt",
-"img": "https://static.ah.nl/dam/product/AHI_544c57695f323958524b3661705f366f334432464351?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_544c57695f323958524b3661705f366f334432464351?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "C",
+"nut": {
+"per": "100 gram",
+"kcal": 226,
+"vet": 16,
+"verz": 7.1,
+"kh": 0.5,
+"suiker": 0,
+"vezel": 0,
+"eiwit": 20,
+"zout": 0.18
+}
 },
 {
 "id": "h31",
@@ -4215,7 +4325,19 @@
 "to": "2026-12-06",
 "mech": "15% korting",
 "url": "https://www.ah.nl/producten/product/wi217240/ah-tonijnsteak-wit",
-"img": "https://static.ah.nl/dam/product/AHI_37374338366932325235694c2d54666d43494b517541?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_37374338366932325235694c2d54666d43494b517541?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 142,
+"vet": 2,
+"verz": 1,
+"kh": 0,
+"suiker": 0,
+"vezel": 0,
+"eiwit": 31,
+"zout": 0.2
+}
 },
 {
 "id": "h41",
@@ -4230,7 +4352,19 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/producten/product/wi564795/ah-terra-plantaardig-gehakt",
-"img": "https://static.ah.nl/dam/product/AHI_375a38434f49424f53412d47534d43694d46775a4551?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_375a38434f49424f53412d47534d43694d46775a4551?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 160,
+"vet": 9,
+"verz": 1.9,
+"kh": 3.4,
+"suiker": 1.3,
+"vezel": 6.7,
+"eiwit": 13,
+"zout": 1.05
+}
 },
 {
 "id": "h42",
@@ -4355,7 +4489,19 @@
 "to": "2026-12-06",
 "mech": "2 voor €6,99",
 "url": "https://www.ah.nl/producten/product/wi420934/ah-carpaccio",
-"img": "https://static.ah.nl/dam/product/AHI_516a467063493033516a6541375042386b5036796767?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_516a467063493033516a6541375042386b5036796767?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "D",
+"nut": {
+"per": "100 gram",
+"kcal": 154,
+"vet": 8.5,
+"verz": 2.9,
+"kh": 1.3,
+"suiker": 1.2,
+"vezel": 0.1,
+"eiwit": 18,
+"zout": 2.3
+}
 },
 {
 "id": "h50",
@@ -4562,7 +4708,18 @@
 "to": "2026-12-06",
 "mech": "50% korting",
 "url": "https://www.ah.nl/producten/product/wi628956/chocomel-protein",
-"img": "https://static.ah.nl/dam/product/AHI_55474e76335046615179694a7666585865446d4f7a51?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_55474e76335046615179694a7666585865446d4f7a51?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "C",
+"nut": {
+"per": "100 milliliter",
+"kcal": 60,
+"vet": 0.5,
+"verz": 0.3,
+"kh": 4.8,
+"suiker": 4.6,
+"eiwit": 8.4,
+"zout": 0.13
+}
 },
 {
 "id": "h63",
@@ -4578,7 +4735,17 @@
 "to": "2026-12-06",
 "mech": "50% korting",
 "url": "https://www.ah.nl/producten/product/wi629353/arla-protein-vanille-shake",
-"img": "https://static.ah.nl/dam/product/AHI_5042336c74447a5851547574634a57754b764f535167?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_5042336c74447a5851547574634a57754b764f535167?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"nut": {
+"per": "100 milliliter",
+"kcal": 57,
+"eiwit": 8,
+"kh": 5.1,
+"zout": 0.16,
+"verz": 0.8,
+"suiker": 3.5,
+"vet": 1.2
+}
 },
 {
 "id": "h64",
@@ -4977,7 +5144,19 @@
 "to": "2026-12-06",
 "mech": "50% korting",
 "url": "https://www.ah.nl/producten/product/wi601527/ah-aftelkalender-sinterklaas",
-"img": "https://static.ah.nl/dam/product/AHI_4d68384932566157522d435471647a75695a54366c67?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_4d68384932566157522d435471647a75695a54366c67?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "E",
+"nut": {
+"per": "100 gram",
+"kcal": 528,
+"vet": 29,
+"verz": 17,
+"kh": 60,
+"suiker": 59,
+"vezel": 2.5,
+"eiwit": 5.6,
+"zout": 0.18
+}
 },
 {
 "id": "h89",
@@ -5072,7 +5251,19 @@
 "to": "2026-12-06",
 "mech": "50% korting",
 "url": "https://www.ah.nl/producten/product/wi621285/nocciolata-bianca",
-"img": "https://static.ah.nl/dam/product/AHI_566a693349465f5553583263783237622d386a4a6a41?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_566a693349465f5553583263783237622d386a4a6a41?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "E",
+"nut": {
+"per": "100 gram",
+"kcal": 545,
+"vet": 33,
+"verz": 4.6,
+"kh": 46,
+"suiker": 43,
+"vezel": 2.8,
+"eiwit": 15,
+"zout": 0.19
+}
 },
 {
 "id": "h95",
@@ -5248,7 +5439,19 @@
 "to": "2026-12-06",
 "mech": "50% korting",
 "url": "https://www.ah.nl/producten/product/wi626242/duca-boneless-chicken-wings",
-"img": "https://static.ah.nl/dam/product/AHI_51664e656a6b495152356539465045637955655a6451?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_51664e656a6b495152356539465045637955655a6451?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"ns": "D",
+"nut": {
+"per": "100 gram",
+"kcal": 179,
+"vet": 11,
+"verz": 3.4,
+"kh": 3.8,
+"suiker": 3.7,
+"vezel": 1.7,
+"eiwit": 16,
+"zout": 1.5
+}
 },
 {
 "id": "h106",
@@ -5516,7 +5719,8 @@
 "from": "2026-11-30",
 "to": "2026-12-06",
 "url": "https://www.ah.nl/bonus/groep/820438",
-"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204300_AH_NL_WK49_ALLE_LINDEMANS_SOUTH_AFRICA_075_LITER?rendition=200px&fileType=binary"
+"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204300_AH_NL_WK49_ALLE_LINDEMANS_SOUTH_AFRICA_075_LITER?rendition=200px&fileType=binary",
+"alc": "12–13,5"
 },
 {
 "id": "h123",
@@ -5532,7 +5736,8 @@
 "to": "2026-12-06",
 "mech": "25% korting",
 "url": "https://www.ah.nl/bonus/groep/820446",
-"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204308_AH_NL_WK49_ALLE_HERTOG_JAN_LEFFE_STELLA_ARTOIS_OF_CORONA_MULTIPACKS_OF_KRATTEN?rendition=200px&fileType=binary"
+"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204308_AH_NL_WK49_ALLE_HERTOG_JAN_LEFFE_STELLA_ARTOIS_OF_CORONA_MULTIPACKS_OF_KRATTEN?rendition=200px&fileType=binary",
+"alc": "4,5–6,6"
 },
 {
 "id": "h124",
@@ -5548,7 +5753,8 @@
 "to": "2026-12-06",
 "mech": "40% korting",
 "url": "https://www.ah.nl/bonus/groep/831386",
-"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_212795_AH_NL_WK49_ALLE_00_HERTOG_JAN_OF_LEFFE?rendition=200px&fileType=binary"
+"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_212795_AH_NL_WK49_ALLE_00_HERTOG_JAN_OF_LEFFE?rendition=200px&fileType=binary",
+"alc": "0–0,4"
 },
 {
 "id": "h125",
@@ -5628,7 +5834,8 @@
 "to": "2026-12-06",
 "mech": "€1 korting",
 "url": "https://www.ah.nl/bonus/groep/820216",
-"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204078_AH_NL_WK49_AH_EXCELLENT_SELECTIE_OF_FANTINI_375_ML?rendition=200px&fileType=binary"
+"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204078_AH_NL_WK49_AH_EXCELLENT_SELECTIE_OF_FANTINI_375_ML?rendition=200px&fileType=binary",
+"alc": 11
 },
 {
 "id": "h130",
@@ -5644,7 +5851,8 @@
 "to": "2026-12-06",
 "mech": "€1 korting",
 "url": "https://www.ah.nl/bonus/groep/820165",
-"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204027_AH_NL_WK49_ALLE_BOLD_WIJNEN_075_LITER?rendition=200px&fileType=binary"
+"img": "https://static.ah.nl/mam/bonus/COMBIBEELD_204027_AH_NL_WK49_ALLE_BOLD_WIJNEN_075_LITER?rendition=200px&fileType=binary",
+"alc": 13
 },
 {
 "id": "h131",
@@ -5660,7 +5868,8 @@
 "to": "2026-12-06",
 "mech": "25% korting",
 "url": "https://www.ah.nl/bonus/groep/831319",
-"img": "https://static.ah.nl/dam/product/AHI_794c493474454154525a2d3161563163455030354941?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_794c493474454154525a2d3161563163455030354941?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"alc": 12
 },
 {
 "id": "h132",
@@ -5756,7 +5965,18 @@
 "to": "2026-12-06",
 "mech": "25% korting",
 "url": "https://www.ah.nl/producten/product/wi625434/gig-hard-cider-pear-twist",
-"img": "https://static.ah.nl/dam/product/AHI_38346537585055345130657259495350706b43624a77?revLabel=1&rendition=200x200_WEBP&fileType=binary"
+"img": "https://static.ah.nl/dam/product/AHI_38346537585055345130657259495350706b43624a77?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+"alc": 4.7,
+"nut": {
+"per": "100 milliliter",
+"kcal": 30,
+"vet": 0,
+"verz": 0,
+"kh": 1,
+"suiker": 1,
+"eiwit": 0.5,
+"zout": 0.01
+}
 },
 {
 "id": "h138",
@@ -6670,8 +6890,19 @@
 "unit": "1000 g",
 "from": "2026-12-02",
 "to": "2026-12-08",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/628330_M/49c73fa3d4efea95cc10272eae5d6a3d/628330.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-628330",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/628330_M/49c73fa3d4efea95cc10272eae5d6a3d/628330.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"nut": {
+"per": "100 gram",
+"kcal": 55,
+"vet": 0.2,
+"verz": 0,
+"kh": 12,
+"suiker": 10.2,
+"vezel": 1.9,
+"eiwit": 0.3,
+"zout": 0.003
+}
 },
 {
 "id": "p2",
@@ -6685,8 +6916,20 @@
 "unit": "1000 g",
 "from": "2026-12-02",
 "to": "2026-12-08",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/643874_M/cf1773b2a6d2281955f557eb703ee142/643874.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-643874",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/643874_M/cf1773b2a6d2281955f557eb703ee142/643874.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 45,
+"vet": 0.1,
+"verz": 0,
+"kh": 9.9,
+"suiker": 8.2,
+"vezel": 0.9,
+"eiwit": 0.7,
+"zout": 0.003
+}
 },
 {
 "id": "p3",
@@ -6745,8 +6988,20 @@
 "unit": "2 st",
 "from": "2026-12-02",
 "to": "2026-12-08",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/561137_M/2cb54743c0abedab1a8d6dec7218069f/561137.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-561137",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/561137_M/2cb54743c0abedab1a8d6dec7218069f/561137.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 199,
+"vet": 19.5,
+"verz": 2.2,
+"kh": 1.8,
+"suiker": 1.8,
+"vezel": 4.3,
+"eiwit": 1.9,
+"zout": 0.008
+}
 },
 {
 "id": "p7",
@@ -6806,8 +7061,20 @@
 "unit": "1 kg",
 "from": "2026-12-02",
 "to": "2026-12-08",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/378422_M/b274b98f56213d26edaa74378e68b3f1/378422.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-378422",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/378422_M/b274b98f56213d26edaa74378e68b3f1/378422.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"ns": "A",
+"nut": {
+"per": "100 gram",
+"kcal": 35,
+"vet": 0.3,
+"verz": 0.1,
+"kh": 5.7,
+"suiker": 3.1,
+"vezel": 3.3,
+"eiwit": 0.6,
+"zout": 0.09
+}
 },
 {
 "id": "p11",
@@ -6960,8 +7227,20 @@
 "unit": "435 g",
 "from": "2026-12-02",
 "to": "2026-12-31",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/184661_M/f6f759045ae0617300e0ea2bf6e5ce42/184661.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-184661",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/184661_M/f6f759045ae0617300e0ea2bf6e5ce42/184661.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"ns": "C",
+"nut": {
+"per": "100 gram",
+"kcal": 106,
+"vet": 7.6,
+"verz": 2.8,
+"kh": 4.8,
+"suiker": 4,
+"vezel": 1.4,
+"eiwit": 3.8,
+"zout": 0.31
+}
 },
 {
 "id": "p21",
@@ -6990,8 +7269,19 @@
 "unit": "1 st",
 "from": "2026-12-02",
 "to": "2026-12-31",
-"url": "https://www.plus.nl/aanbiedingen",
-"img": "https://images.ctfassets.net/s0lodsnpsezb/184073_M/6254f3deaaa440c937c526dc17ac209f/184073.png?w=200&h=200&fit=pad&fm=webp&q=80"
+"url": "https://www.plus.nl/product/x-184073",
+"img": "https://images.ctfassets.net/s0lodsnpsezb/184073_M/6254f3deaaa440c937c526dc17ac209f/184073.png?w=200&h=200&fit=pad&fm=webp&q=80",
+"nut": {
+"per": "100 gram",
+"kcal": 297,
+"vet": 15.7,
+"verz": 8.5,
+"kh": 27.6,
+"suiker": 1.6,
+"vezel": 1,
+"eiwit": 10.6,
+"zout": 1
+}
 },
 {
 "id": "p23",
