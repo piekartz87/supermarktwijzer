@@ -46,7 +46,8 @@
 "per": "kg",
 "match": "sinaasappels",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219056_main_cms_1_nl_nl_handsinaasappels_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a2",
@@ -61,7 +62,8 @@
 "qty": 1.0,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1220525_main_cms_7_nl_nl_groene_kiwi_s_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a3",
@@ -74,7 +76,8 @@
 "was": 1.79,
 "unit": "per stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219722_main_cms_6_nl_nl_eetrijpe_mango_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a4",
@@ -90,7 +93,8 @@
 "per": "kg",
 "match": "blauwe-bessen",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1209127_main_cms_4_nl_nl_blauwe_bessen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a5",
@@ -105,7 +109,8 @@
 "qty": 1.0,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1220565_main_cms_9_nl_nl_conference_peren_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a6",
@@ -118,7 +123,8 @@
 "was": null,
 "unit": "per stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1200722_main_cms_7_nl_nl_granaatappel_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a7",
@@ -133,7 +139,8 @@
 "qty": 1.0,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219596_main_cms_9_nl_nl_snacktomaten_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a8",
@@ -149,7 +156,8 @@
 "per": "kg",
 "match": "wortels",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219340_main_cms_1_nl_nl_wortels_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a9",
@@ -162,7 +170,8 @@
 "was": 0.89,
 "unit": "per stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219536_main_cms_10_nl_nl_aubergine_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a10",
@@ -175,7 +184,8 @@
 "was": null,
 "unit": "per stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219382_main_cms_11_nl_nl_courgette_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a11",
@@ -190,7 +200,8 @@
 "qty": 0.75,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219371_main_cms_3_nl_nl_spruiten_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a12",
@@ -205,7 +216,8 @@
 "qty": 0.4,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1218437_main_cms_2_nl_nl_snijbonen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a13",
@@ -220,7 +232,8 @@
 "qty": 1.0,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1207991_main_cms_2_nl_nl_zoete_aardappelen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a14",
@@ -235,7 +248,8 @@
 "qty": 0.4,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1220980_main_cms_1_nl_nl_gesneden_andijvie_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a15",
@@ -251,7 +265,8 @@
 "per": "kg",
 "match": "soepgroente",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1241135_main_cms_2_nl_nl_soepgroenten_basis_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a16",
@@ -266,7 +281,8 @@
 "qty": 0.5,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1208740_main_cms_2_nl_nl_mini_krieltjes_bistro_gekruid_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a17",
@@ -281,7 +297,8 @@
 "qty": 0.75,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1245117_main_cms_2_nl_nl_stoofvleesblokjes_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a18",
@@ -296,7 +313,8 @@
 "qty": 0.3,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1245116_main_cms_1_nl_nl_soepballetjes_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a19",
@@ -312,7 +330,8 @@
 "per": "kg",
 "match": "gehakt",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1224127_main_cms_6_nl_nl_half_om_half_gehakt_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a20",
@@ -327,7 +346,8 @@
 "qty": 0.6,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1203422_main_cms_10_nl_nl_schouderrollade_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a21",
@@ -340,7 +360,8 @@
 "was": 4.47,
 "unit": "5 stuks, 400 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1224115_main_cms_3_nl_nl_varkensfiletlapjes_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a22",
@@ -355,7 +376,8 @@
 "qty": 0.5,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1211138_main_cms_4_nl_nl_scharrelkipshoarma_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a23",
@@ -370,7 +392,8 @@
 "qty": 0.4,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91244535_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a24",
@@ -383,7 +406,8 @@
 "was": 3.72,
 "unit": "2 stuks, 330 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1237235_main_cms_4_nl_nl_pangasiusfilets_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a25",
@@ -399,7 +423,8 @@
 "per": "kg",
 "match": "gourmet",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91245099_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a26",
@@ -414,7 +439,8 @@
 "qty": 0.24,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1229900_main_cms_2_nl_nl_serranoham_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a27",
@@ -429,7 +455,8 @@
 "qty": 0.07,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1233844_main_cms_1_nl_nl_jamon_serrano_flinterdun_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a28",
@@ -444,7 +471,8 @@
 "qty": 0.2,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1212988_main_cms_6_nl_nl_boterhamworst_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a29",
@@ -457,7 +485,8 @@
 "was": 3.99,
 "unit": "200-240 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91224098_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a30",
@@ -472,7 +501,8 @@
 "qty": 0.15,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91237771_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a31",
@@ -488,7 +518,8 @@
 "per": "kg",
 "match": "kaas-stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1226176_main_cms_3_nl_nl_kaas_48_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a32",
@@ -504,7 +535,8 @@
 "per": "kg",
 "match": "kaas-plakken",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1233570_main_cms_3_nl_nl_goudse_kaasplakken_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a33",
@@ -519,7 +551,8 @@
 "qty": 0.2,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1229543_main_cms_1_nl_nl_kookroom_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a34",
@@ -534,7 +567,8 @@
 "qty": 1.0,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1243839_main_cms_1_nl_nl_protein_melk_drink_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a35",
@@ -549,7 +583,8 @@
 "qty": 0.1,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1218976_main_cms_2_nl_nl_kruidenboter_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a36",
@@ -564,7 +599,8 @@
 "qty": 0.1,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1205688_main_cms_7_nl_nl_verse_roomkaas_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a37",
@@ -579,7 +615,8 @@
 "qty": 0.09,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1226179_main_cms_2_nl_nl_roomkaas_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a38",
@@ -594,7 +631,8 @@
 "qty": 0.75,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91241456_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a39",
@@ -610,7 +648,8 @@
 "per": "l",
 "match": "campina-vla",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91214969_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a40",
@@ -625,7 +664,8 @@
 "qty": 0.45,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91245274_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a41",
@@ -640,7 +680,8 @@
 "qty": 0.2,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1241656_main_cms_3_nl_nl_tiramisu_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a42",
@@ -653,7 +694,8 @@
 "was": 1.44,
 "unit": "6 stuks",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1225258_main_cms_1_nl_nl_vezelrijke_volkorenbollen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a43",
@@ -666,7 +708,8 @@
 "was": null,
 "unit": "8 stuks, 220 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1223330_main_cms_1_nl_nl_mini_hamburgerbroodjes_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a44",
@@ -679,7 +722,8 @@
 "was": null,
 "unit": "4 stuks, 160 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1246742_main_cms_1_nl_nl_mini_bagels_met_everything_seasoning_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a45",
@@ -694,7 +738,8 @@
 "qty": 0.275,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1206599_main_cms_8_nl_nl_kokosbrood_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a46",
@@ -709,7 +754,8 @@
 "qty": 0.45,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1242788_main_cms_1_nl_nl_stroop_van_peer_appel_dadel_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a47",
@@ -724,7 +770,8 @@
 "qty": 0.2,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91244136_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a48",
@@ -739,7 +786,8 @@
 "qty": 0.3,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1229092_main_cms_4_nl_nl_ciabatta_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a49",
@@ -752,7 +800,8 @@
 "was": null,
 "unit": "6 stuks, 300 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1211878_main_cms_3_nl_nl_rosti_met_zoete_aardappel_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a50",
@@ -767,7 +816,8 @@
 "qty": 1.0,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1232990_main_cms_2_nl_nl_olijfolie_mild_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a51",
@@ -782,7 +832,8 @@
 "qty": 0.28,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1236063_main_cms_7_nl_nl_noodles_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a52",
@@ -795,7 +846,8 @@
 "was": null,
 "unit": "190-380 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91242710_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a53",
@@ -810,7 +862,8 @@
 "qty": 0.39,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91233260_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a54",
@@ -866,7 +919,8 @@
 "qty": 0.2,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91200188_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a58",
@@ -941,7 +995,8 @@
 "qty": 0.25,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219712_main_cms_10_nl_nl_verse_gevulde_pasta_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a63",
@@ -956,7 +1011,8 @@
 "qty": 0.4,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1237053_main_cms_6_nl_nl_verse_gevulde_tortelloni_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a64",
@@ -971,7 +1027,8 @@
 "qty": 0.6,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1240624_main_cms_5_nl_nl_tagliatelle_of_gnocchi_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a65",
@@ -986,7 +1043,8 @@
 "qty": 0.4,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1241698_main_cms_2_nl_nl_spaghetti_bolognese_of_macaroni_ham_en_kaas_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a66",
@@ -1001,7 +1059,8 @@
 "qty": 0.6,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1220810_main_cms_3_nl_nl_pizzadeeg_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a67",
@@ -1014,7 +1073,8 @@
 "was": 1.79,
 "unit": "300-330 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91200145_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a68",
@@ -1027,7 +1087,8 @@
 "was": null,
 "unit": "450-750 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91240731_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a69",
@@ -1042,7 +1103,8 @@
 "qty": 0.6,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1235581_main_cms_4_nl_nl_krul_of_wafelfriet_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a70",
@@ -1055,7 +1117,8 @@
 "was": null,
 "unit": "240-245 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91215817_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a71",
@@ -1070,7 +1133,8 @@
 "qty": 0.44,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91200077_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a72",
@@ -1083,7 +1147,8 @@
 "was": null,
 "unit": "6 stuks, 270 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91215721_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a73",
@@ -1098,7 +1163,8 @@
 "qty": 0.15,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1238752_main_cms_1_nl_nl_florentines_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a74",
@@ -1113,7 +1179,8 @@
 "qty": 0.095,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1240813_main_cms_1_nl_nl_milk_mouse_kerstfiguur_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a75",
@@ -1128,7 +1195,8 @@
 "qty": 0.15,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1241437_main_cms_7_nl_nl_luxe_notenmelange_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a76",
@@ -1143,7 +1211,8 @@
 "qty": 0.25,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91225388_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a77",
@@ -1156,7 +1225,8 @@
 "was": null,
 "unit": "132-193 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91241529_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a78",
@@ -1169,7 +1239,8 @@
 "was": null,
 "unit": "150-200 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91214197_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a79",
@@ -1184,7 +1255,8 @@
 "qty": 0.282,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1231600_main_cms_5_nl_nl_dextro_energy_6_pack_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a80",
@@ -1213,7 +1285,8 @@
 "qty": 0.35,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1235685_main_cms_1_nl_nl_crunchy_kruidnootjespasta_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a82",
@@ -1228,7 +1301,8 @@
 "qty": 0.24,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1227177_main_cms_2_nl_nl_gevulde_speculaas_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a83",
@@ -1241,7 +1315,8 @@
 "was": null,
 "unit": "9 stuks, 270 g",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1232797_main_cms_1_nl_nl_mini_roomboter_speculaaskoeken_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a84",
@@ -1256,7 +1331,8 @@
 "qty": 0.5,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1217932_main_cms_2_nl_nl_gevulde_speculaas_2_pack_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a85",
@@ -1271,7 +1347,8 @@
 "qty": 0.175,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1202248_main_cms_3_nl_nl_marsepeinbrood_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a86",
@@ -1287,7 +1364,8 @@
 "per": "kg",
 "match": "kruidnoten",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1216562_main_cms_7_nl_nl_bakkerskruidnoten_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a87",
@@ -1303,7 +1381,8 @@
 "per": "kg",
 "match": "kruidnoten",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1205610_main_cms_1_nl_nl_kruidnoten_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a88",
@@ -1318,7 +1397,8 @@
 "qty": 0.5,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1204557_main_cms_10_nl_nl_taai_taai_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a89",
@@ -1331,7 +1411,8 @@
 "was": null,
 "unit": "ca. 13 stuks",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1202086_main_cms_1_nl_nl_kikkers_en_muizen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a90",
@@ -1346,7 +1427,8 @@
 "qty": 0.3,
 "per": "kg",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1240965_main_cms_3_nl_nl_strooisnoep_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a91",
@@ -1359,7 +1441,8 @@
 "was": 4.59,
 "unit": "56 pads",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91239779_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a92",
@@ -1374,7 +1457,8 @@
 "qty": 0.125,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91229103_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a93",
@@ -1389,7 +1473,8 @@
 "qty": 1.0,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1221826_main_cms_1_nl_nl_appel_peerdrank_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a94",
@@ -1404,7 +1489,8 @@
 "qty": 1.98,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91228861_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a95",
@@ -1420,7 +1506,8 @@
 "per": "l",
 "match": "cola",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91216391_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a96",
@@ -1436,7 +1523,8 @@
 "per": "l",
 "match": "cola",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91224213_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a97",
@@ -1451,7 +1539,8 @@
 "qty": 0.25,
 "per": "l",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91244578_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a98",
@@ -1470,7 +1559,8 @@
 "bier"
 ],
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91216331_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a99",
@@ -1508,7 +1598,8 @@
 "bier"
 ],
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1245955_main_cms_1_nl_nl_imperial_stout_limited_edition_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a101",
@@ -1527,7 +1618,8 @@
 "wijn"
 ],
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91209560_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a102",
@@ -1545,7 +1637,8 @@
 "wijn"
 ],
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91209637_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a103",
@@ -1559,7 +1652,8 @@
 "unit": "14 wasbeurten",
 "match": "wasmiddel",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91227212_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a104",
@@ -1573,7 +1667,8 @@
 "unit": "30 wasbeurten",
 "match": "robijn-wasverzachter",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1233511_main_cms_9_nl_nl_wasverzachter_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a105",
@@ -1586,7 +1681,8 @@
 "was": null,
 "unit": "470 g / 500 ml",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91236573_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a106",
@@ -1600,7 +1696,8 @@
 "mech": "3 voor €10,00",
 "unit": "10 wasbeurten",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1236139_main_cms_3_nl_nl_4_in_1_pods_ultra_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a107",
@@ -1613,7 +1710,8 @@
 "was": null,
 "unit": "2-pack",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91240654_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a108",
@@ -1626,7 +1724,8 @@
 "was": null,
 "unit": "35 stuks",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1234592_main_cms_3_nl_nl_geparfumeerde_afvalzakken_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a109",
@@ -1639,7 +1738,8 @@
 "was": null,
 "unit": "per stuk",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1215208_main_cms_14_nl_nl_luchtverfrissergel_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a110",
@@ -1653,7 +1753,8 @@
 "mech": "2 voor €2,00",
 "unit": "10-20 stuks",
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91238395_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a111",
@@ -1672,7 +1773,8 @@
 "dieren"
 ],
 "from": "2026-11-30",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1244839_main_cms_1_nl_nl_maaltijdzakjes_12_pack_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a112",
@@ -1688,7 +1790,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1200565_main_cms_8_nl_nl_pruimen_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a113",
@@ -1704,7 +1807,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1221366_main_cms_3_nl_nl_krieltjes_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a114",
@@ -1718,7 +1822,8 @@
 "unit": "4 stuks, 400 g",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1219941_main_cms_4_nl_nl_hamburgers_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a115",
@@ -1732,7 +1837,8 @@
 "unit": "2 stuks, 200 g",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91241582_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a116",
@@ -1748,7 +1854,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1235032_main_cms_3_nl_nl_beenham_of_kipfilet_flinterdun_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a117",
@@ -1764,7 +1871,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1201712_main_cms_9_nl_nl_leverworst_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a118",
@@ -1778,7 +1886,8 @@
 "unit": "35-65 g",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91221100_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a119",
@@ -1792,7 +1901,8 @@
 "unit": "18-29 g",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91218402_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a120",
@@ -1808,7 +1918,8 @@
 "match": "hak-appelmoes",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91231910_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a121",
@@ -1824,7 +1935,8 @@
 "per": "l",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1246018_main_cms_1_nl_nl_kokosmelk_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a122",
@@ -1840,7 +1952,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1206011_main_cms_2_nl_nl_schuddebuikjes_speculaas_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a123",
@@ -1856,7 +1969,8 @@
 "per": "kg",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91240483_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a124",
@@ -1917,7 +2031,8 @@
 "unit": "70-90 g",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91239074_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a128",
@@ -1931,7 +2046,8 @@
 "unit": "20 zakjes",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/product_1244455_main_cms_1_nl_nl_engelse_blend_thee_cw01_2024?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a129",
@@ -1947,7 +2063,8 @@
 "per": "l",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91244451_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a130",
@@ -1963,7 +2080,8 @@
 "per": "l",
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91225846_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a131",
@@ -1983,7 +2101,8 @@
 ],
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91213701_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a132",
@@ -2003,7 +2122,8 @@
 ],
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91245521_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "a133",
@@ -2020,7 +2140,8 @@
 ],
 "weekend": true,
 "from": "2026-12-04",
-"to": "2026-12-06"
+"to": "2026-12-06",
+"img": "https://s7g10.scene7.com/is/image/aldinord/91221546_week49?bfc=on&wid=200&fmt=webp-alpha"
 },
 {
 "id": "l1",
