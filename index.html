@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supermarktwijzer</title>
+<meta name="theme-color" content="#E0631D">
+<meta name="description" content="Alle supermarktfolders in één overzicht">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nuchter, behulpzaam, als een goed weekboodschappenbriefje
+   IDEA: het prijskaartje en de folder, maar dan alleen wat jij wilt
+   PICTURE: de lijst met aanbiedingen zelf, met gele kortingslabels
+   COLOUR and TYPE: groen #1F6B45, geel label #FFD84D, Space Grotesk koppen + Inter
+   LAYOUT: één smalle kolom (telefoon eerst), tabbalk onderin */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F1,#111512);--card:light-dark(#FFFFFF,#1B211C);--ink:light-dark(#1B1F1A,#EEF1EA);--mute:light-dark(#4A5147,#A9B1A4);--line:light-dark(#DDE1D6,#2E362F);--g:light-dark(#1F6B45,#5CC48C);--gbg:light-dark(#E6F2EA,#1D3326);--gon:light-dark(#FFFFFF,#0D1A12);--tag:#FFD84D;--a:light-dark(#DCE7F5,#22324A);--aink:light-dark(#1D3F6E,#B9D1F2);--h:light-dark(#ECEDE8,#2A302B);--x:light-dark(#F1E3DA,#3A2B24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 110px}
+h1,h2,.big{font-family:'Space Grotesk',sans-serif;letter-spacing:-.4px}
+h1{font-size:32px;line-height:1.05;margin:4px 0 2px}h2{font-size:17px;margin:20px 4px 8px}
+.sub{color:var(--mute);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.name{font-weight:600;background:none;border:0;padding:0;text-align:left}
+.meta{font-size:13px;color:var(--mute)}
+.price{font-weight:700;font-size:16px;white-space:nowrap}
+.pct{background:var(--tag);color:#1B1F1A;font-weight:700;font-size:12px;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.b{font-size:11px;font-weight:600;border-radius:4px;padding:1px 5px;background:var(--h);white-space:nowrap}.b.A{background:var(--a);color:var(--aink)}
+.ic{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:20px;line-height:1;flex:none}
+.ic.on{background:var(--g);color:var(--gon);border-color:var(--g)}
+.cmp{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;font-size:14px}
+.cmp.best{background:var(--gbg);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.chip.on{background:var(--g);color:var(--gon);border-color:var(--g);font-weight:600}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.listbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--g);color:var(--gon);text-decoration:none;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;min-height:44px}
+.hero{background:var(--g);color:var(--gon);border-radius:16px;padding:16px;margin:12px 0}
+.hero .big{font-size:28px;font-weight:700}
+.search{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;margin:6px 0 2px}
+.stars{display:flex;gap:4px}.stars button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;color:#B07A00}
+.fav{font-size:12px;color:light-dark(#8A5A00,#E8B84A);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
+nav a{height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--mute);font-weight:500;font-size:14px}
+nav a.on{color:var(--g);font-weight:700}
+label.sw{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+label.sw input{width:22px;height:22px;accent-color:var(--g)}
+.tag{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding-left:12px;border-radius:18px;background:var(--x);font-size:14px;margin:0 6px 6px 0}
+.tag button{width:36px;height:36px;border:0;background:none;font-size:16px}
+.add{display:flex;gap:8px;margin-top:6px}.add input{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:var(--gon);font-weight:600;padding:0 14px}
+.btn.ghost{background:transparent;color:var(--g)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.days button.on{background:var(--g);color:var(--gon);border-color:var(--g);font-weight:700}
+dialog{border:0;border-radius:18px 18px 0 0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:88vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.sheet{padding:16px 16px 28px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.toast button{background:none;border:0;color:inherit;font-weight:700;min-height:36px;text-decoration:underline}
+details.info{font-size:14px;color:var(--mute);margin-top:8px}details.info summary{min-height:36px;cursor:pointer}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.check input{width:20px;height:20px;accent-color:var(--g)}
+.done{text-decoration:line-through;color:var(--mute)}
+.save{font-size:13px;font-weight:600;color:var(--g)}
+.pc .name{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .meta{font-size:12.5px}
+.pline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pline .price{font-size:17px}
+.meta2{font-size:12.5px;color:var(--mute)}
+.meta2 .deal,.meta2 .save{font-size:12.5px;display:inline}
+.deal{font-size:13px;font-weight:600;color:light-dark(#7A4A00,#F0C060)}
+.empty{text-align:center;color:var(--mute);padding:28px 12px}
+@media (prefers-reduced-motion:no-preference){.toast{animation:up .2s ease-out}@keyframes up{from{opacity:0;translate:0 8px}}}
+/* Restyle: warm crème, oranje accent, donkergroen koppen, condensed display-letter */
+:root{--bg:light-dark(#FFFFFF,#191613);--card:light-dark(#FBF7F2,#24201B);--ink:light-dark(#2A2723,#F3EDE5);--mute:light-dark(#6E675D,#B8AFA3);--line:light-dark(#ECE1D2,#3A332B);--g:light-dark(#E0631D,#F28A4C);--gon:#FFFFFF;--gbg:light-dark(#FDE9DA,#3B2718);--hd:light-dark(#2F4B2B,#BFD9AE);--tag:light-dark(#DDEBD2,#2E4227);--h:light-dark(#F1E8DC,#332C25);--a:light-dark(#E6EEDF,#2B3A27);--aink:light-dark(#2F4B2B,#BFD9AE);--peach:light-dark(#FBE3CC,#3A2A1D);--sh:0 2px 12px rgba(90,55,20,.08),0 0 0 1px rgba(120,80,40,.05)}
+body{font-family:'DM Sans',system-ui,sans-serif}
+h1,h2,.big{font-family:'Barlow Condensed','DM Sans',sans-serif;letter-spacing:.2px;color:var(--hd)}
+h1{font-weight:800;text-transform:uppercase;line-height:1}
+h2{font-weight:700;font-size:20px;text-transform:none}
+.brand{font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--g)}
+.card{border-radius:18px;box-shadow:var(--sh);border:0}
+.name{font-weight:700}
+.price{color:var(--g);font-weight:700}
+.pct{background:var(--gbg);color:light-dark(#A8430E,#F6B488);border-radius:999px;padding:2px 8px}
+.save{color:var(--hd)}
+.deal{color:light-dark(#A8430E,#F6B488)}
+.fav{color:light-dark(#A8430E,#F6B488)}
+.ic{width:34px;height:34px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:20px;font-weight:600;box-shadow:0 2px 6px rgba(224,99,29,.35)}
+.ic.on{background:var(--hd);color:var(--card);box-shadow:none}
+.cmp.best{background:var(--gbg)}
+.chip{border-radius:14px;border:0;background:var(--card);box-shadow:var(--sh);font-weight:500;min-height:40px}
+.chip.on{background:var(--gbg);color:light-dark(#A8430E,#F6B488);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--g)}
+.search{border-radius:16px;border:0;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236E675D' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center;box-shadow:var(--sh);padding:0 44px 0 16px;height:48px}
+.listbar{background:var(--peach);color:var(--hd);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:var(--sh)}
+.listbar strong{font:800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.listbar .go{background:var(--g);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.hero{background:var(--peach);color:var(--hd);border-radius:20px;box-shadow:var(--sh)}
+.hero .big{color:var(--hd);font-size:34px}
+.btn{border-radius:999px;font-weight:700}
+.btn.ghost{background:transparent}
+.b{border-radius:999px;padding:1px 7px}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:0;border-radius:24px;background:var(--card);box-shadow:0 6px 24px rgba(90,55,20,.14);padding:6px}
+nav a{flex-direction:column;gap:2px;height:52px;border-radius:18px;font-size:12px;font-weight:600}
+nav a svg{width:22px;height:22px}
+nav a.on{background:var(--g);color:#fff}
+dialog{background:var(--bg)}
+.bell{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);color:var(--ink);display:grid;place-items:center;flex:none}
+.bell.on{background:var(--gbg);color:var(--g)}
+.bell .cnt,.navcnt{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--g);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card)}
+nav a{position:relative}.navcnt{top:2px;right:calc(50% - 26px)}nav a.on .navcnt{background:#fff;color:var(--g);border-color:var(--g)}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity}
+.tile{flex:none;width:76px;min-height:84px;border-radius:16px;border:0;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:600;padding:8px 4px;scroll-snap-align:start;color:var(--ink)}
+.tile>span:last-child{line-height:1.15;text-align:center}
+.tile.on{background:var(--gbg);color:light-dark(#A8430E,#F6B488);box-shadow:inset 0 0 0 1.5px var(--g)}
+.tico{width:44px;height:44px;border-radius:12px;background:var(--gbg);color:var(--g);display:grid;place-items:center}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.mini{position:relative;flex:none;width:150px;min-width:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:10px;display:flex;flex-direction:column;gap:3px;scroll-snap-align:start}
+.mini .mimg{border:0;background:var(--h);border-radius:14px;padding:8px;display:grid;place-items:center;margin-bottom:4px}
+.mini .mimg>*{border-radius:12px}
+.mini .name{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.mini .meta{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .price{font-size:15px}
+.mpct{position:absolute;top:14px;left:14px}
+
+</style>
+</head>
+<body>
+<script>try{var t=JSON.parse(localStorage.getItem("koopjes-v1")||"{}");document.documentElement.dataset.theme=t.dark?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<main class="wrap" id="app"><p class="empty">Aanbiedingen laden…</p></main>
+<nav aria-label="Hoofdmenu">
+  <a href="#overzicht" data-t="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Overzicht</a>
+  <a href="#lijstje" data-t="lijstje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2l2 10h9l2-7H7"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg>Lijstje<span class="navcnt" id="navCnt" hidden></span></a>
+  <a href="#instellen" data-t="instellen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Instellen</a>
+</nav>
+<dialog id="sheet" aria-label="Product"></dialog>
+<div id="toast" class="toast" hidden></div>
+<script>
+{
+const GROUPS=[['groente','Groente & fruit'],['vlees','Vlees, vis & vega'],['zuivel','Zuivel & kaas'],['brood','Brood & beleg'],['maaltijd','Maaltijden & kant-en-klaar'],['voorraad','Voorraadkast'],['diepvries','Diepvries'],['snoep','Snoep & snacks'],['feest','Sinterklaas & kerst'],['drank','Frisdrank & sap'],['alcohol','Bier & wijn'],['huishouden','Huishouden & verzorging']];
+const gOn=k=>S.groups[k]!==false;
+const REGIONS={Alle:{stores:['Aldi','Lidl','Jumbo','AH','Plus'],note:''}};
+const STORELBL={AH:'Albert Heijn'};
+const lbl=s=>STORELBL[s]||s;
+const REG=()=>REGIONS.Alle;
+const storeOn=s=>REG().stores.includes(s)&&S.stores[s]!==false;
+const DAYS=['ma','di','wo','do','vr','za','zo'];
+const KEY='koopjes-v1';
+const def={region:'Coevorden',stores:{Aldi:true,Lidl:true,Jumbo:true,AH:true,Plus:true},groups:Object.fromEntries(GROUPS.map(g=>[g[0],true])),excl:[],hidden:[],ratings:{},prefBrands:[],banBrands:[],showHuis:true,prefTop:true,list:[],checked:[],days:{do:'08:00',za:'10:00'},filter:'alle'};
+let S=def;try{S={...def,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushDb()};
+let DBX=null,dbT=null,dbBusy=false,dbDirty=false;
+async function initDb(){try{DBX=(typeof claude!=='undefined'&&claude.use)?await claude.use('db'):null}catch(e){DBX=null}if(!DBX){save();return}
+  try{const s=await DBX.doc('staat/eigenaar').get();const v=s.exists?s.data():null;if(v&&v.state){S={...def,...JSON.parse(JSON.stringify(v.state))};migrate();computeNew();save();render()}else pushDb()}catch(e){DBX=null;save()}}
+function pushDb(){if(!DBX)return;clearTimeout(dbT);dbT=setTimeout(async()=>{if(dbBusy){dbDirty=true;return}dbBusy=true;try{await DBX.doc('staat/eigenaar').set({state:JSON.parse(JSON.stringify(S)),bijgewerkt:new Date().toISOString()})}catch(e){if(e&&e.code==='invalid_argument')DBX=null}dbBusy=false;if(dbDirty){dbDirty=false;pushDb()}},800)}
+let D={meta:{},offers:[]},FOTO={},q='',lastHidden=null,NEW=new Set();const EXP=new Set();
+const isNew=o=>NEW.has(pkey(o));
+function computeNew(){const seen=new Set(S.seenKeys||[]);const cur=D.offers.filter(active).map(pkey);NEW=seen.size?new Set(cur.filter(k=>!seen.has(k))):new Set();S.seenKeys=cur}
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+n.toFixed(2).replace('.',',');
+const TODAY=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const active=o=>!o.to||o.to>=TODAY;
+const started=o=>!o.from||o.from<=TODAY;
+const DC=new WeakMap();
+function deal(o){if(DC.has(o))return DC.get(o);const m=(o.mech||'').toLowerCase();let r,n=1,tot=o.price!=null?o.price:null;
+  if(r=m.match(/(\d+)\s*voor\s*€?\s*(\d+(?:[.,]\d+)?)/)){n=+r[1];tot=parseFloat(r[2].replace(',','.'))}
+  else if(r=m.match(/(\d+)\s*\+\s*(\d+)/))n=+r[1]+ +r[2];
+  else if(m.includes('2e halve'))n=2;
+  let was=o.was||null;if(was&&n>1&&tot!=null&&was<tot)was=was*n;
+  const v={n,tot,was,up:tot!=null?tot/n:null};DC.set(o,v);return v}
+const tot=o=>deal(o).tot;
+const SRC={Aldi:'https://www.aldi.nl/aanbiedingen.html',Jumbo:'https://www.jumbo.com/aanbiedingen',Lidl:'https://www.lidl.nl/q/search?q=',AH:'https://www.ah.nl/bonus',Plus:'https://www.plus.nl/aanbiedingen'};
+function srcUrl(o){if(o.url&&/^https:\/\//.test(o.url))return o.url;const b=SRC[o.store]||'';return b.endsWith('q=')?b+encodeURIComponent(o.name):b}
+const pct=o=>{const d=deal(o);return d.was&&d.tot!=null?Math.round((1-d.tot/d.was)*100):0};
+const hasP=o=>deal(o).tot!=null;
+const perU=o=>o.qty&&o.per&&!o.mech&&hasP(o)?eur(tot(o)/o.qty)+'/'+o.per:'';
+const pkey=o=>o.store+'|'+o.name;
+const rate=o=>S.ratings[pkey(o)]||0;
+const fav=o=>rate(o)>=4||(o.brand&&S.prefBrands.includes(o.brand));
+const dfmt=d=>{const x=new Date(d+'T12:00');return ['zo','ma','di','wo','do','vr','za'][x.getDay()]+' '+x.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][x.getMonth()]};
+const byId=id=>D.offers.find(o=>o.id===id);
+const byKey=k=>D.offers.find(o=>pkey(o)===k);
+function migrate(){const fix=a=>(a||[]).map(x=>String(x).includes('|')?x:(byId(x)?pkey(byId(x)):null)).filter(Boolean);S.list=fix(S.list);S.checked=fix(S.checked)}
+
+function visible(o){
+  if(!active(o)||!storeOn(o.store)||!gOn(o.group)||S.hidden.includes(pkey(o))||rate(o)===1)return false;
+  if(o.brand&&S.banBrands.includes(o.brand))return false;
+  if(!S.showHuis&&o.bt==='huismerk')return false;
+  const txt=(o.name+' '+(o.brand||'')+' '+(o.tags||[]).join(' ')).toLowerCase();
+  if(S.excl.some(w=>txt.includes(w.toLowerCase())))return false;
+  if(q&&!txt.includes(q.toLowerCase()))return false;
+  return true;
+}
+const sortO=(a,b)=>(S.prefTop?(fav(b)-fav(a)):0)||(pct(b)-pct(a))||a.name.localeCompare(b.name);
+const priceTxt=o=>{const d=deal(o);return d.tot!=null?(d.n>1?eur(d.tot)+' voor '+d.n:eur(d.tot)):(o.mech?esc(o.mech):'zie winkel')};
+const dealTxt=o=>{const d=deal(o);if(!o.mech)return '';return '<div class="deal">'+esc(o.mech)+(d.n>1?' · je koopt er '+d.n+(d.up!=null?', '+eur(d.up)+' per stuk':''):'')+'</div>'};
+
+const ICO={
+ groente:['#E3F1DC','#2F6B1F','<path d="M12 7c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5z"/><path d="M12 7c0-2 1-3.5 3-4"/>'],
+ vlees:['#F6E1DC','#8A2E1C','<path d="M4 15c0-5 5-9 10-9 3 0 6 2 6 5 0 5-6 9-11 9-3 0-5-2-5-5z"/><circle cx="14" cy="11" r="2"/>'],
+ zuivel:['#FBF1CF','#7A5A00','<path d="M3 17l9-11 9 5v6z"/><path d="M3 17h18"/><circle cx="10" cy="13" r="1"/><circle cx="15" cy="14" r="1"/>'],
+ brood:['#F5E7D3','#7A4A12','<path d="M4 11a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1h-1v7H5v-7H4z"/><path d="M9 7v4M15 7v4"/>'],
+ voorraad:['#EAE6F5','#4B3C8A','<path d="M7 6h10v3l1 2v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8l1-2z"/><path d="M6 13h12"/><path d="M8 3h8v3H8z"/>'],
+ diepvries:['#DDEEF8','#1D5A85','<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>'],
+ snoep:['#F8E0EC','#8A1F55','<circle cx="12" cy="12" r="4.5"/><path d="M7.5 12 3 9v6zM16.5 12 21 9v6z"/>'],
+ feest:['#F9E3D6','#8A3A12','<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>'],
+ maaltijd:['#FDE7D6','#9A4A12','<path d="M3 12h18a8 8 0 0 1-16 0z"/><path d="M8 8c0-1.5 1-2 1-3.5M12 8c0-1.5 1-2 1-3.5M16 8c0-1.5 1-2 1-3.5"/>'],
+ alcohol:['#F4E3EA','#7A2346','<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8.5 20h7"/>'],
+ drank:['#DCEFEA','#1C6656','<path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3z"/><path d="M8 13h8"/>'],
+ huishouden:['#E2E8F3','#2E4A7A','<path d="M8 9h7l1 2v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/><path d="M9 9V6h4l3 1M13 4h3"/><path d="M10 14h4"/>']
+};
+function foto(o){if(!o.name)return null;const n=o.name.toLowerCase();for(const k in FOTO){const [s,w]=k.split('|');if(s===o.store&&n.includes(w))return FOTO[k]}return null}
+function ico(o,sz){sz=sz||48;const f=foto(o);if(f)return `<img src="${esc(f)}" alt="" width="${sz}" height="${sz}" style="flex:none;width:${sz}px;height:${sz}px;border-radius:12px;background:#fff;object-fit:contain">`;const c=ICO[o.group]||ICO.voorraad;sz=sz||48;return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:12px;background:${c[0]};color:${c[1]};display:grid;place-items:center"><svg width="${Math.round(sz*.58)}" height="${Math.round(sz*.58)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${c[2]}</svg></span>`}
+const saving=o=>{const d=deal(o);return d.was&&d.tot!=null?d.was-d.tot:null};
+function saveLine(o){const s=saving(o),n=deal(o).n;return s>0?`<div class="save">Je bespaart ${eur(s)}${n>1?' bij '+n+' stuks':''}</div>`:`<div class="meta" style="font-size:12px">Normale prijs onbekend</div>`}
+function badge(o){return o.bt?`<span class="b ${o.bt==='A-merk'?'A':''}">${o.bt==='A-merk'?'A-merk':'Huismerk'}</span> `:''}
+function addBtn(o){const on=S.list.includes(pkey(o));return `<button class="ic ${on?'on':''}" data-add="${esc(o.id)}" aria-label="${on?'Van lijstje halen':'Op lijstje'}: ${esc(o.name)}" aria-pressed="${on}">${on?'✓':'+'}</button>`}
+function mini(o){const p=pct(o),s=saving(o),on=S.list.includes(pkey(o));
+  return `<article class="mini"><button class="mimg" data-open="${esc(o.id)}" aria-label="${esc(o.name)}">${ico(o,72)}</button>${p>0?'<span class="pct mpct">-'+p+'%</span>':''}
+  <button class="name" data-open="${esc(o.id)}">${esc(o.name)}</button><div class="meta">${esc(lbl(o.store))}${o.unit?' · '+esc(o.unit):''}</div>
+  <div class="row" style="margin-top:auto;gap:6px"><span class="price grow">${priceTxt(o)}</span>${addBtn(o)}</div>${s>0?'<div class="save" style="font-size:12px">bespaar '+eur(s)+'</div>':''}</article>`}
+function single(o){
+  const p=pct(o),u=perU(o),d=deal(o),s=saving(o);
+  const per=d.n>1&&d.up!=null?' · '+eur(d.up)+'/st':'';
+  return `<article class="card pc"><div class="row" style="align-items:flex-start;gap:10px">${ico(o,40)}<div class="grow">
+  <button class="name" data-open="${esc(o.id)}">${esc(o.name)}</button>${isNew(o)?' <span class="b" style="background:var(--tag);color:#1B1F1A">Nieuw</span>':''}
+  <div class="meta">${badge(o)}${esc(lbl(o.store))}${o.unit?' · '+esc(o.unit):''}${u?' · '+u:''}${!started(o)?' · vanaf '+dfmt(o.from):''}${o.lp?' · <span class="b" style="background:#FFF1B8;color:#5A4500">Lidl Plus</span>':''}${fav(o)?' · <span class="fav">★ '+(rate(o)>=4?'favoriet':'voorkeursmerk')+'</span>':''}</div>
+  <div class="pline"><span class="price">${priceTxt(o)}</span>${p>0?'<span class="pct">-'+p+'%</span>':''}${d.was?'<s class="meta">'+eur(d.was)+'</s>':''}</div>
+  <div class="meta2">${o.mech?'<span class="deal">'+esc(o.mech)+per+'</span>':''}${o.mech&&s>0?' · ':''}${s>0?'<span class="save">bespaar '+eur(s)+'</span>':(o.mech?'':'<span>normale prijs onbekend</span>')}</div>
+  </div>${addBtn(o)}</div></article>`;
+}
+function compare(list){
+  list=[...list].sort((a,b)=>(hasP(a)?deal(a).up:1e9)-(hasP(b)?deal(b).up:1e9));
+  const sameUnit=list.every(o=>o.qty&&o.qty===list[0].qty&&deal(o).n===1);
+  return `<article class="card"><div class="row" style="margin-bottom:6px">${ico(list[0],40)}<strong class="grow">${esc(list[0].name)} <span class="meta">· ${list.length} winkels</span></strong></div>
+  ${list.map((o,i)=>{const s=saving(o);return `<div class="row"><div class="cmp grow ${i===0&&sameUnit?'best':''}"><button class="name" data-open="${esc(o.id)}" style="font-weight:inherit">${esc(o.store)} <span class="meta">${badge(o)}${esc(o.name!==list[0].name?o.name:'')}${o.unit?' '+esc(o.unit):''}</span><span class="${s>0?'save':'meta'}" style="display:block;font-size:12px">${s>0?'Je bespaart '+eur(s):'Normale prijs onbekend'}${deal(o).n>1&&deal(o).up!=null?' · '+eur(deal(o).up)+' per stuk':''}</span></button><span class="price">${priceTxt(o)}</span></div>${addBtn(o)}</div>`}).join('')}
+  ${sameUnit?'':'<div class="meta" style="margin-top:4px">Niet direct te vergelijken: de inhoud of de actie verschilt. Kijk naar de prijs per stuk of per kilo.</div>'}</article>`;
+}
+
+function listPlan(){
+  const all=S.list.map(byKey).filter(Boolean);const items=all.filter(o=>active(o)&&storeOn(o.store));const gone=S.list.length-items.length;
+  const byStore={};let total=0,save=0,unk=0,noP=0;
+  items.forEach(o=>{(byStore[o.store]=byStore[o.store]||[]).push(o);if(hasP(o))total+=tot(o);else noP++;if(saving(o)!=null)save+=saving(o);else unk++});
+  return {items,byStore,total,save,unk,noP,gone};
+}
+
+function cardsFor(os){const seen=new Set(),cards=[];
+  os.forEach(o=>{if(seen.has(o.id))return;
+    if(o.match){const m=os.filter(x=>x.match===o.match);m.forEach(x=>seen.add(x.id));if(new Set(m.map(x=>x.store)).size>1){cards.push(compare(m));return}m.forEach(x=>cards.push(single(x)));return}
+    seen.add(o.id);cards.push(single(o))});return cards}
+const SHORT={groente:'Groente',vlees:'Vlees & vis',zuivel:'Zuivel',brood:'Brood',voorraad:'Voorraad',diepvries:'Diepvries',snoep:'Snoep',feest:'Feest',drank:'Frisdrank',alcohol:'Bier & wijn',maaltijd:'Maaltijden',huishouden:'Huishouden'};
+const SORTS=[['korting','Grootste korting'],['besparing','Meeste besparing'],['kilo','Laagste prijs per kilo/liter']];
+function sortBy(a,b){const s=S.sort||'korting';
+  if(s==='besparing')return (saving(b)||0)-(saving(a)||0)||pct(b)-pct(a);
+  if(s==='kilo'){const ua=a.qty&&hasP(a)&&deal(a).n===1?tot(a)/a.qty:1e9,ub=b.qty&&hasP(b)&&deal(b).n===1?tot(b)/b.qty:1e9;return ua-ub||pct(b)-pct(a)}
+  return pct(b)-pct(a)||(saving(b)||0)-(saving(a)||0)}
+const sortF=(a,b)=>(S.prefTop?(fav(b)-fav(a)):0)||sortBy(a,b)||a.name.localeCompare(b.name);
+function vOverzicht(){
+  const visAll=D.offers.filter(visible);
+  const vis=visAll.filter(started);const soon=visAll.filter(o=>!started(o)).sort(sortF);
+  const plan=listPlan();
+  const focus=q||S.filter!=='alle';
+  const nNew=vis.filter(isNew).length;
+  let html=`<div class="row" style="align-items:flex-start"><div class="grow"><div class="brand">Supermarktwijzer</div><h1 style="font-size:30px;margin:2px 0 0">Aanbiedingen van deze week</h1></div><button class="bell ${S.filter==='nieuw'?'on':''}" data-f="${S.filter==='nieuw'?'alle':'nieuw'}" aria-label="${nNew?nNew+' nieuwe aanbiedingen':'Geen nieuwe aanbiedingen'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nNew?'<span class="cnt">'+(nNew>99?'99+':nNew)+'</span>':''}</button></div>`;
+  html+=`<div class="chips" role="group" aria-label="Winkels" style="padding-top:8px">${REG().stores.map(s=>`<button class="chip ${storeOn(s)?'on':''}" data-tstore="${s}" aria-pressed="${storeOn(s)}">${storeOn(s)?'✓ ':''}${esc(lbl(s))}</button>`).join('')}</div>`;
+  if(plan.items.length)html+=`<a href="#lijstje" class="listbar"><span><strong>Lijstje</strong> · ${plan.items.length} · ${eur(plan.total)}</span>${plan.save>0?'<span>bespaar '+eur(plan.save)+(plan.unk?'+':'')+'</span>':''}<span class="go">Bekijk →</span></a>`;
+  html+=`<input class="search" type="search" id="q" placeholder="Zoek in de aanbiedingen" value="${esc(q)}" aria-label="Zoeken">`;
+  html+=`<div class="tiles" role="group" aria-label="Productgroep">${[['alle','Alles'],...GROUPS.filter(g=>gOn(g[0]))].map(([k,l])=>`<button class="tile ${S.filter===k?'on':''}" data-f="${k}" aria-pressed="${S.filter===k}">${k==='alle'?'<span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>':ico({group:k},44)}<span>${esc(SHORT[k]||l)}</span></button>`).join('')}</div>`;
+  html+=`<div class="row" style="margin:2px 0 0"><label class="meta" style="display:flex;align-items:center;gap:6px">Sorteer<select id="sortSel" style="min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:14px">${SORTS.map(s=>`<option value="${s[0]}" ${(S.sort||'korting')===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></label></div>`;
+  let n=0;
+  if(!focus){
+    const mine=vis.filter(o=>S.list.includes(pkey(o))||fav(o)).sort(sortF);
+    html+=`<h2>Voor jou</h2>`+(mine.length?cardsFor(mine).join(''):'<div class="card meta" style="font-size:14px">Nog niets. Zet producten op je lijstje of geef ze 4 of 5 sterren; zijn ze in de aanbieding, dan staan ze hier.</div>');
+    const mineK=new Set(mine.map(o=>o.id));
+    const top=vis.filter(o=>!mineK.has(o.id)&&saving(o)>0).sort((a,b)=>saving(b)-saving(a)).slice(0,10);
+    if(top.length)html+=`<div class="row" style="margin:20px 4px 6px"><h2 class="grow" style="margin:0">Top 10 koopjes</h2><span class="meta">meeste besparing</span></div><div class="carousel">${top.map(mini).join('')}</div>`;
+    html+=`<h2 style="margin-top:28px">Per productgroep</h2>`;
+    GROUPS.filter(g=>gOn(g[0])).forEach(([k,label])=>{
+      const os=vis.filter(o=>o.group===k).sort(sortF);if(!os.length)return;n+=os.length;
+      const cards=cardsFor(os),open=EXP.has(k);
+      html+=`<h2 style="font-size:16px">${esc(label)} <span class="meta">· ${os.length}</span></h2>`+(open?cards:cards.slice(0,3)).join('')+(cards.length>3?`<button class="btn ghost" data-exp="${k}" style="width:100%;margin-bottom:8px">${open?'Toon minder':'Toon alle '+os.length}</button>`:'');
+    });
+  }else{
+    const os=vis.filter(o=>S.filter==='alle'||(S.filter==='nieuw'?isNew(o):o.group===S.filter)).sort(sortF);n=os.length;
+    if(S.filter==='nieuw')html+=`<h2>Nieuw sinds je vorige bezoek</h2>`;
+    html+=cardsFor(os).join('');
+  }
+  if(!n)html+='<p class="empty">Geen aanbiedingen met deze filters.</p>';
+  const soonF=soon.filter(o=>!focus||S.filter===o.group||S.filter==='alle'||(S.filter==='nieuw'&&isNew(o)));
+  if(soonF.length)html+=`<details class="card" style="margin-top:16px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">Binnenkort in de aanbieding (${soonF.length})</summary>${soonF.map(single).join('')}</details>`;
+  html+=infoBox();
+  return html;
+}
+function infoBox(){
+  const b=D.meta.bronnen||{};
+  return `<details class="info"><summary>Over de prijzen (bijgewerkt ${D.meta.bijgewerkt?dfmt(D.meta.bijgewerkt):''})</summary>${Object.entries(b).map(([s,v])=>`<p><strong>${esc(s)}</strong>: ${esc(v.geldig)}. ${esc(v.status)}. Bron: ${esc(v.bron)}.</p>`).join('')}<p>Controleer prijzen in de winkel; acties kunnen afwijken.</p></details>`;
+}
+
+function vLijstje(){
+  const {items,byStore,total,save,unk,noP,gone}=listPlan();
+  let html=`<div class="sub">${items.length} producten op je lijstje</div><h1>Slim combineren</h1>`;
+  if(!items.length)return html+'<p class="empty">Je lijstje is leeg. Zet producten op je lijstje vanuit het overzicht.</p>';
+  if(gone)html+=`<div class="card meta" style="font-size:14px">${gone} product${gone>1?'en':''} van je lijstje ${gone>1?'zijn':'is'} niet meer in de aanbieding (of niet in je regio) en ${gone>1?'worden':'wordt'} niet meegeteld. <button class="btn ghost" id="cleanList" style="min-height:36px">Opruimen</button></div>`;
+  html+=`<div class="hero"><div class="row"><span class="grow" style="font-weight:600">Totaal</span><span class="big">${eur(total)}</span></div><div style="font-size:14px;opacity:.9">${save>0?'<strong>Je bespaart '+eur(save)+(unk?' of meer':'')+'.</strong> ':''}${unk?'Van '+unk+' product'+(unk>1?'en':'')+' is de normale prijs onbekend. ':''}${esc(REG().note)}${noP?' Van '+noP+' product'+(noP>1?'en':'')+' staat de prijs nog niet in de bron; die tellen niet mee in het totaal.':''}</div></div>`;
+  // goedkoper elders?
+  const tips=[];
+  items.forEach(o=>{if(!o.match)return;const alt=D.offers.filter(x=>x.match===o.match&&x.id!==o.id&&active(x)&&storeOn(x.store)&&deal(x).n===1&&deal(o).n===1&&hasP(x)&&hasP(o)&&tot(x)<tot(o)).sort((a,b)=>tot(a)-tot(b))[0];if(alt)tips.push([o,alt])});
+  tips.forEach(([o,alt])=>html+=`<div class="card" style="border:1px dashed var(--g)"><div class="row"><div class="grow" style="font-size:14px"><strong>${esc(o.name)}</strong> is goedkoper bij ${esc(lbl(alt.store))}: ${eur(tot(alt))} in plaats van ${eur(tot(o))}${alt.qty!==o.qty?' (inhoud kan verschillen)':''}.</div><button class="btn ghost" data-swap="${esc(o.id)}|${esc(alt.id)}">Wissel</button></div></div>`);
+  const stores=Object.keys(byStore).sort((a,b)=>byStore[b].length-byStore[a].length);
+  stores.forEach((s,i)=>{
+    const sum=byStore[s].reduce((t,o)=>t+(hasP(o)?tot(o):0),0);
+    html+=`<section class="card"><div class="row"><h2 class="grow" style="margin:4px 0">${i+1} · ${esc(lbl(s))}</h2><span class="price">${eur(sum)}</span></div>
+    ${byStore[s].map(o=>{const c=S.checked.includes(pkey(o));return `<div class="row"><label class="check grow"><input type="checkbox" data-chk="${esc(o.id)}" ${c?'checked':''}><span class="grow ${c?'done':''}">${esc(o.name)}${o.mech?' <span class="meta">('+esc(o.mech)+(deal(o).n>1?', '+deal(o).n+' stuks':'')+')</span>':''}${!started(o)?' <span class="meta">(vanaf '+dfmt(o.from)+')</span>':''}</span><span style="text-align:right">${hasP(o)?eur(tot(o)):'?'}${saving(o)>0?'<span class="save" style="display:block;font-size:12px">-'+eur(saving(o))+'</span>':''}</span></label><button class="ic" data-add="${esc(o.id)}" aria-label="Verwijder ${esc(o.name)}">×</button></div>`}).join('')}</section>`;
+  });
+  if(stores.length>1){
+    html+=`<h2>Liever minder winkels?</h2>`;
+    stores.forEach(s=>{
+      let extra=0,miss=[];
+      byStore[s].forEach(o=>{const alt=o.match&&D.offers.filter(x=>x.match===o.match&&x.store!==s&&active(x)&&storeOn(x.store)&&hasP(x)).sort((a,b)=>deal(a).up-deal(b).up)[0];if(alt&&hasP(o))extra+=deal(alt).up*deal(o).n-tot(o);else if(!alt)miss.push(o.name)});
+      html+=`<div class="card meta" style="font-size:14px">Zonder <strong>${esc(s)}</strong>: ${miss.length?esc(miss.join(', '))+' '+(miss.length>1?'zijn':'is')+' elders niet in de aanbieding':'alles is elders ook in de aanbieding'}${extra?'; '+(extra>0?eur(extra)+' duurder':eur(-extra)+' goedkoper'):''}.</div>`;
+    });
+  }
+  html+=`<button class="btn ghost" id="clearList" style="margin-top:8px">Lijstje leegmaken</button>`;
+  return html;
+}
+
+function vInstellen(){
+  const tags=(arr,k)=>arr.length?arr.map(w=>`<span class="tag">${esc(w)}<button data-rm="${k}|${esc(w)}" aria-label="Verwijder ${esc(w)}">×</button></span>`).join(''):'<div class="meta">Nog geen.</div>';
+  return `<h1>Instellen</h1>
+  <section class="card"><h2 style="margin:4px 0">Weergave</h2><label class="sw">Donkere modus<input type="checkbox" id="darkMode" ${S.dark?'checked':''}></label><div class="meta" style="font-size:13px">Standaard is de app licht, ook als je telefoon op donker staat.</div></section>
+  <div class="card meta" style="font-size:14px">Je winkels kies je bovenaan het overzicht.</div>
+  <section class="card"><h2 style="margin:4px 0 8px">Productgroepen die je wilt zien</h2><div class="chips wrapchips">${GROUPS.map(([k,l])=>`<button class="chip ${gOn(k)?'on':''}" data-grp="${k}" aria-pressed="${gOn(k)}">${gOn(k)?'✓ ':''}${esc(l)}</button>`).join('')}</div></section>
+  <section class="card"><h2 style="margin:4px 0 8px">Nooit tonen</h2><div>${tags(S.excl,'excl')}</div>
+  <form class="add" data-form="excl"><input name="w" placeholder="bijv. alcohol, kattenvoer" aria-label="Woord of product uitsluiten"><button class="btn">Toevoegen</button></form>
+  ${S.hidden.length?`<div class="meta" style="margin-top:10px">${S.hidden.length} los verborgen product(en). <button class="btn ghost" id="unhide" style="min-height:36px">Weer tonen</button></div>`:''}</section>
+  <section class="card"><h2 style="margin:4px 0">Merken</h2>
+  <label class="sw">Huismerken tonen<input type="checkbox" id="showHuis" ${S.showHuis?'checked':''}></label>
+  <label class="sw">Favorieten en voorkeursmerken bovenaan<input type="checkbox" id="prefTop" ${S.prefTop?'checked':''}></label>
+  <div class="meta" style="margin:6px 0">Voorkeursmerken</div><div>${tags(S.prefBrands,'prefBrands')}</div>
+  <div class="meta" style="margin:6px 0">Merken nooit tonen</div><div>${tags(S.banBrands,'banBrands')}</div>
+  <div class="meta">Kies merken vanuit een product.</div></section>
+  <section class="card"><h2 style="margin:4px 0 8px">Wanneer wil je je overzicht?</h2>
+  <div class="days" role="group" aria-label="Dagen">${DAYS.map(d=>`<button data-day="${d}" class="${S.days[d]?'on':''}" aria-pressed="${!!S.days[d]}">${d}</button>`).join('')}</div>
+  ${DAYS.filter(d=>S.days[d]).map(d=>`<label class="sw">${({ma:'Maandag',di:'Dinsdag',wo:'Woensdag',do:'Donderdag',vr:'Vrijdag',za:'Zaterdag',zo:'Zondag'})[d]} om<input type="time" data-time="${d}" value="${esc(S.days[d])}" style="width:auto;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px"></label>`).join('')}
+  <div class="meta" style="margin-top:6px">Lidl en Aldi starten op maandag, Jumbo op woensdag; vrijdag en zaterdag zijn er weekendacties. Meldingen versturen komt in een volgende stap.</div></section>
+  <div class="meta">Je instellingen worden in deze browser bewaard.</div>`;
+}
+
+function openSheet(id){
+  const o=byId(id);if(!o)return;const r=rate(o),p=pct(o),u=perU(o),on=S.list.includes(pkey(o));
+  $('#sheet').innerHTML=`<div class="sheet">
+  <div class="row">${ico(o,56)}<div class="grow meta">${badge(o)}${esc(o.brand||o.store)}</div><button class="ic" data-close aria-label="Sluiten">×</button></div>
+  <h1 style="font-size:26px">${esc(o.name)}</h1>
+  <div class="card"><div class="row"><div class="grow"><div class="big" style="font-size:26px;font-weight:700">${priceTxt(o)}</div>
+  <div class="${saving(o)>0?'save':'meta'}" style="margin:2px 0">${saving(o)>0?'Je bespaart '+eur(saving(o))+' (normaal '+eur(deal(o).was)+(deal(o).n>1?' voor '+deal(o).n+' stuks':'')+')':'Normale prijs onbekend: de bron gaf alleen de actieprijs'}</div>${dealTxt(o)}
+  <div class="meta">${esc(o.store)}${o.unit?' · '+esc(o.unit):''}${u?' · '+u:''}</div>
+  <div class="meta">Geldig ${dfmt(o.from)} t/m ${dfmt(o.to)}${o.weekend?' (weekendactie)':''}</div>
+  <div style="margin-top:8px"><a href="${esc(srcUrl(o))}" target="_blank" rel="noopener" style="font-weight:600">${o.url?'Bekijk dit product bij '+esc(lbl(o.store)):'Controleer bij '+esc(lbl(o.store))} ↗</a>${o.url?'':'<div class="meta" style="font-size:12px">Opent de aanbiedingen of zoekpagina van de winkel</div>'}</div></div>${p>0?'<span class="pct">-'+p+'%</span>':''}</div></div>
+  <div class="card"><h2 style="margin:4px 0">Is deze goed?</h2>
+  <div class="meta" style="margin:6px 0 10px">Soort, keurmerken en herkomst van het etiket komen hier zodra de folder-agent de etiketten leest.</div>
+  <div class="meta" style="font-weight:600;margin-bottom:6px">Jouw oordeel</div>
+  <div class="stars" role="group" aria-label="Jouw oordeel">${[1,2,3,4,5].map(n=>`<button data-rate="${esc(o.id)}|${n}" aria-label="${n} ster${n>1?'ren':''}" aria-pressed="${r===n}">${n<=r?'★':'☆'}</button>`).join('')}</div>
+  <div class="meta" style="margin-top:6px">${r?'Je gaf '+r+' ster'+(r>1?'ren':'')+'. ':''}4 of 5 sterren: bovenaan als het weer in de aanbieding is. 1 ster: verdwijnt uit je overzicht.</div></div>
+  ${o.brand?`<div class="card"><h2 style="margin:4px 0 8px">Merk: ${esc(o.brand)}</h2><div class="row"><button class="btn ghost grow" data-pref="${esc(o.brand)}">${S.prefBrands.includes(o.brand)?'✓ Voorkeursmerk':'Voorkeursmerk'}</button><button class="btn ghost grow" data-ban="${esc(o.brand)}" style="border-color:var(--line);color:var(--ink)">Merk nooit tonen</button></div></div>`:''}
+  <button class="btn" data-add="${esc(o.id)}" style="width:100%;min-height:50px">${on?'✓ Op je lijstje (tik om te verwijderen)':'Op mijn lijstje'}</button>
+  <button class="btn ghost" data-hide="${esc(o.id)}" style="width:100%;margin-top:8px">Dit product nooit meer tonen</button></div>`;
+  const d=$('#sheet');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+  d.dataset.id=id;
+}
+function toast(msg,undo){const t=$('#toast');t.innerHTML=esc(msg)+(undo?' <button id="undo">Ongedaan maken</button>':'');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,5000)}
+
+function tab(){const h=location.hash.slice(1);return ['overzicht','lijstje','instellen'].includes(h)?h:'overzicht'}
+function applyTheme(){document.documentElement.dataset.theme=S.dark?'dark':'light'}
+function render(){
+  applyTheme();
+  const t=tab(),y=window.scrollY;
+  $('#app').innerHTML=t==='lijstje'?vLijstje():t==='instellen'?vInstellen():vOverzicht();
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  {const c=listPlan().items.length,el=$('#navCnt');if(el){el.hidden=!c;el.textContent=c}}
+  if($('#sheet').open)openSheet($('#sheet').dataset.id);
+  window.scrollTo(0,y);
+}
+const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[data-close]');if(!el)return;const d=el.dataset;
+  if(d.add){const o=byId(d.add);if(!o)return;S.list=tog(S.list,pkey(o));S.checked=S.checked.filter(x=>S.list.includes(x))}
+  else if(d.open){openSheet(d.open);return}
+  else if('close' in d){$('#sheet').close();return}
+  else if(d.f){S.filter=d.f}
+  else if(d.exp){EXP.has(d.exp)?EXP.delete(d.exp):EXP.add(d.exp);render();return}
+  else if(d.region){S.region=d.region}
+  else if(d.tstore){S.stores[d.tstore]=!storeOn(d.tstore)}
+  else if(d.store){return}
+  else if(d.grp){S.groups[d.grp]=!gOn(d.grp);if(S.filter!=='alle'&&S.filter!=='nieuw'&&!gOn(S.filter))S.filter='alle'}
+  else if(d.rm){const [k,w]=d.rm.split('|');S[k]=S[k].filter(x=>x!==w)}
+  else if(d.day){if(S.days[d.day])delete S.days[d.day];else S.days[d.day]='08:00'}
+  else if(d.rate){const [id,n]=d.rate.split('|');const o=byId(id);S.ratings[pkey(o)]=+n;if(+n===1)toast('Verborgen door 1 ster')}
+  else if(d.pref){S.prefBrands=tog(S.prefBrands,d.pref)}
+  else if(d.ban){S.banBrands=[...new Set([...S.banBrands,d.ban])];$('#sheet').close();toast(d.ban+' wordt niet meer getoond')}
+  else if(d.hide){const o=byId(d.hide);lastHidden=pkey(o);S.hidden.push(lastHidden);$('#sheet').close();toast(o.name+' verborgen',true)}
+  else if(d.swap){const [a,b]=d.swap.split('|').map(i=>pkey(byId(i)));S.list=S.list.map(x=>x===a?b:x)}
+  else if(el.id==='undo'){S.hidden=S.hidden.filter(x=>x!==lastHidden);$('#toast').hidden=true}
+  else if(el.id==='unhide'){S.hidden=[]}
+  else if(el.id==='clearList'){S.list=[];S.checked=[]}
+  else if(el.id==='cleanList'){S.list=S.list.filter(k=>{const o=byKey(k);return o&&active(o)&&storeOn(o.store)})}
+  else return;
+  save();render();
+});
+document.addEventListener('change',e=>{
+  const d=e.target.dataset;
+  if(d.store)S.stores[d.store]=e.target.checked;
+  else if(d.chk)S.checked=tog(S.checked,pkey(byId(d.chk)));
+  else if(d.time)S.days[d.time]=e.target.value;
+  else if(e.target.id==='showHuis')S.showHuis=e.target.checked;
+  else if(e.target.id==='darkMode')S.dark=e.target.checked;
+  else if(e.target.id==='sortSel')S.sort=e.target.value;
+  else if(e.target.id==='regionSel')S.region=e.target.value;
+  else if(e.target.id==='prefTop')S.prefTop=e.target.checked;
+  else return;save();render();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render();const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,w=f.w.value.trim();if(w&&f.dataset.form){S[f.dataset.form]=[...new Set([...S[f.dataset.form],w])];save();render()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').close()});
+addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
+
+fetch('data/fotos.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(f=>{FOTO=f;return fetch('data/aanbiedingen.json')}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;migrate();computeNew();render();initDb()}).catch(()=>{$('#app').innerHTML='<p class="empty">De aanbiedingen konden niet geladen worden. Probeer het later opnieuw.</p>'});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body>
+</html>
