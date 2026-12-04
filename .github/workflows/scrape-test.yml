@@ -1,0 +1,34 @@
+name: Haalbaarheidstest winkels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scraper/**', '.github/workflows/scrape-test.yml']
+permissions:
+  contents: write
+concurrency: { group: scrape-test, cancel-in-progress: true }
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Installeer Playwright
+        working-directory: scraper
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Winkels ophalen
+        working-directory: scraper
+        run: node capture.mjs
+      - name: Samenvatting
+        if: always()
+        run: cat scraper/out/summary.json >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Resultaten bewaren op branch test-results
+        if: always()
+        run: |
+          cd scraper/out
+          git init -q -b test-results
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -qm "Testresultaten ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" test-results
