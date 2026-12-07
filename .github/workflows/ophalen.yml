@@ -1,0 +1,57 @@
+name: Aanbiedingen ophalen
+on:
+  schedule:
+    - cron: '10 4 * * *'    # elke ochtend ca. 05:10 (NL-tijd, wintertijd)
+    - cron: '40 10 * * *'   # en rond 11:40 voor acties die later online komen
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scraper/**', '.github/workflows/ophalen.yml']
+permissions:
+  contents: write
+concurrency: { group: ophalen, cancel-in-progress: false }
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Installeer Playwright
+        working-directory: scraper
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Winkels ophalen en controleren
+        working-directory: scraper
+        run: node run.mjs
+      - name: Samenvoegen met de app-gegevens
+        working-directory: scraper
+        run: node merge.mjs ../data/aanbiedingen.json && python3 -c "import json;json.load(open('../data/aanbiedingen.json'))"
+      - name: Samenvatting
+        if: always()
+        run: |
+          cat scraper/out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat scraper/out/merge.txt >> "$GITHUB_STEP_SUMMARY" || true; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Gegevens opslaan
+        run: |
+          git config user.name "Supermarktwijzer"; git config user.email "actions@github.com"
+          if git diff --quiet data/aanbiedingen.json; then echo "Geen wijzigingen"; exit 0; fi
+          for i in 1 2 3; do
+            git add data/aanbiedingen.json && git commit -qm "Aanbiedingen automatisch bijgewerkt $(date +%F)" || true
+            if git push origin HEAD:main; then exit 0; fi
+            # iemand anders (bijv. de AH-taak) pushte tussendoor: opnieuw samenvoegen op de nieuwste versie
+            git fetch -q origin main && git reset -q --hard origin/main
+            (cd scraper && node merge.mjs ../data/aanbiedingen.json)
+          done
+          exit 1
+      - name: Rapport bewaren (branch ophaal-rapport)
+        if: always()
+        run: |
+          cd scraper/out
+          git init -q -b ophaal-rapport && git config user.name "Supermarktwijzer" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "Rapport ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ophaal-rapport
+      - name: Melding bij problemen (GitHub mailt bij een mislukte run)
+        working-directory: scraper
+        run: |
+          node -e "const r=require('./out/report.json');const OPT=['lidl'];const bad=Object.entries(r.winkels).filter(([k,s])=>!s.ok&&!OPT.includes(k));if(bad.length){console.log('Mislukt: '+bad.map(([k,s])=>k+' ('+s.problemen.join('; ')+')').join(', '));process.exit(1)}"

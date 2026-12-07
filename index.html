@@ -148,8 +148,8 @@ nav a{position:relative}.navcnt{top:2px;right:calc(50% - 26px)}nav a.on .navcnt{
 {
 const GROUPS=[['groente','Groente & fruit'],['vlees','Vlees, vis & vega'],['zuivel','Zuivel & kaas'],['brood','Brood & beleg'],['maaltijd','Maaltijden & kant-en-klaar'],['voorraad','Voorraadkast'],['diepvries','Diepvries'],['snoep','Snoep & snacks'],['feest','Sinterklaas & kerst'],['drank','Frisdrank & sap'],['alcohol','Bier & wijn'],['huishouden','Huishouden & verzorging']];
 const gOn=k=>S.groups[k]!==false;
-const REGIONS={Alle:{stores:['Aldi','Lidl','Jumbo','AH','Plus'],note:''}};
-const STORELBL={AH:'Albert Heijn'};
+const REGIONS={Alle:{stores:['Aldi','Lidl','Jumbo','AH','Plus','Dirk','DekaMarkt','Poiesz','Hoogvliet'],note:''}};
+const STORELBL={AH:'Albert Heijn',Plus:'PLUS'};
 const lbl=s=>STORELBL[s]||s;
 const REG=()=>REGIONS.Alle;
 const storeOn=s=>REG().stores.includes(s)&&S.stores[s]!==false;
@@ -179,7 +179,7 @@ function deal(o){if(DC.has(o))return DC.get(o);const m=(o.mech||'').toLowerCase(
   let was=o.was||null;if(was&&n>1&&tot!=null&&was<tot)was=was*n;
   const v={n,tot,was,up:tot!=null?tot/n:null};DC.set(o,v);return v}
 const tot=o=>deal(o).tot;
-const SRC={Aldi:'https://www.aldi.nl/aanbiedingen.html',Jumbo:'https://www.jumbo.com/aanbiedingen',Lidl:'https://www.lidl.nl/q/search?q=',AH:'https://www.ah.nl/bonus',Plus:'https://www.plus.nl/aanbiedingen'};
+const SRC={Dirk:'https://www.dirk.nl/aanbiedingen',DekaMarkt:'https://www.dekamarkt.nl/aanbiedingen',Poiesz:'https://webwinkel.poiesz-supermarkten.nl/aanbiedingen',Hoogvliet:'https://hoogvliet.nl/aanbiedingen',Aldi:'https://www.aldi.nl/aanbiedingen.html',Jumbo:'https://www.jumbo.com/aanbiedingen',Lidl:'https://www.lidl.nl/q/search?q=',AH:'https://www.ah.nl/bonus',Plus:'https://www.plus.nl/aanbiedingen'};
 function srcUrl(o){if(o.url&&/^https:\/\//.test(o.url))return o.url;const b=SRC[o.store]||'';return b.endsWith('q=')?b+encodeURIComponent(o.name):b}
 const pct=o=>{const d=deal(o);return d.was&&d.tot!=null?Math.round((1-d.tot/d.was)*100):0};
 const hasP=o=>deal(o).tot!=null;
@@ -305,7 +305,7 @@ function vOverzicht(){
 }
 function infoBox(){
   const b=D.meta.bronnen||{};
-  return `<details class="info"><summary>Over de prijzen (bijgewerkt ${D.meta.bijgewerkt?dfmt(D.meta.bijgewerkt):''})</summary>${Object.entries(b).map(([s,v])=>`<p><strong>${esc(s)}</strong>: ${esc(v.geldig)}. ${esc(v.status)}. Bron: ${esc(v.bron)}.</p>`).join('')}<p>Controleer prijzen in de winkel; acties kunnen afwijken.</p></details>`;
+  return `<details class="info"><summary>Over de prijzen (bijgewerkt ${D.meta.bijgewerkt?dfmt(D.meta.bijgewerkt):''})</summary>${Object.entries(b).filter(([s])=>REG().stores.includes(s)).map(([s,v])=>`<p><strong>${esc(lbl(s))}</strong>${v.bijgewerkt?` <span class="meta">(bijgewerkt ${esc(dfmt(v.bijgewerkt))})</span>`:''}: ${esc(v.geldig||'')}. ${esc(v.status||'')}. Bron: ${esc(v.bron||'')}.</p>`).join('')}<p>Controleer prijzen in de winkel; acties kunnen afwijken.</p></details>`;
 }
 
 function vLijstje(){

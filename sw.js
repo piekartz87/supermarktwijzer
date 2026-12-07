@@ -1,7 +1,7 @@
 // Supermarktwijzer service worker
 // App-bestanden: eerst uit de cache (snel, werkt offline), op de achtergrond verversen.
 // Aanbiedingen (data/*.json): eerst van internet (altijd de nieuwste folder), cache als terugval.
-const CACHE = 'smw-v4';
+const CACHE = 'smw-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
