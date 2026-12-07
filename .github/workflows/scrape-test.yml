@@ -8,9 +8,9 @@ permissions:
   contents: write
 concurrency: { group: scrape-test, cancel-in-progress: true }
 jobs:
-  capture:
+  ophalen:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,12 +18,12 @@ jobs:
       - name: Installeer Playwright
         working-directory: scraper
         run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
-      - name: Winkels ophalen
+      - name: Winkels ophalen en controleren
         working-directory: scraper
-        run: node capture.mjs
+        run: node run.mjs
       - name: Samenvatting
         if: always()
-        run: cat scraper/out/summary.json >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat scraper/out/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Resultaten bewaren op branch test-results
         if: always()
         run: |

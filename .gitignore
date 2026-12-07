@@ -1,2 +1,3 @@
 scraper/node_modules/
 scraper/out/
+scraper/offline-test.mjs
