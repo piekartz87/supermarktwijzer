@@ -117,7 +117,8 @@ export const STORES = {
         else if (/vandaag/i.test(days)) { from = t0; to = t0; } else continue;
         const name = r.L.find(t => !/^0$|^-\d+%$|dag|^€|vandaag|morgen/i.test(t)) || '';
         if (!name || NF.test(name)) continue;
-        const k = name.toLowerCase().replace(/[^a-z0-9]+/g, ''); if (seenN.has(k)) continue;
+        const k = name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+        if (seenN.has(k)) { const ex = out.find(o => !o._skip && o.name.toLowerCase().replace(/[^a-z0-9]+/g, '') === k); if (ex && from < ex.from) ex.from = from; continue; }
         const g = classify('', name) || (/max & mila|kattenbrok|hondenbrok|pat[eé]/i.test(name) ? 'huishouden' : null);
         if (!g) { out.push({ _skip: name }); continue; }
         seenN.add(k);
