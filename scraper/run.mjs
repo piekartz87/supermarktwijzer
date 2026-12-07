@@ -70,7 +70,7 @@ for (const key of only) {
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   });
   const page = await ctx.newPage();
-  let offers = [], skipped = [], err = null, status = null;
+  let offers = [], skipped = [], err = null, status = null, fallbackUsed = false;
   try {
     const resp = await page.goto(st.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     status = resp && resp.status();
@@ -83,10 +83,16 @@ for (const key of only) {
     const raw = st.multi ? await st.multi(page, scrollAll) : await page.evaluate(`(${st.extract})(document)`);
     const all = st.normalize(raw, today);
     offers = all.filter(o => !o._skip); skipped = all.filter(o => o._skip).map(o => o._skip);
+    if (st.fallback && !check(key, offers).ok) {
+      console.log(key, 'eigen site onvoldoende (' + offers.length + '), terugval wordt gebruikt');
+      const fb = await st.fallback(page, today);
+      const fo = fb.filter(o => !o._skip);
+      if (fo.length > offers.length) { offers = fo; skipped = fb.filter(o => o._skip).map(o => o._skip); fallbackUsed = true; }
+    }
     if (!offers.length) await fs.writeFile(`${OUT}/${key}.debug.html`, await page.content());
   } catch (e) { err = String(e).slice(0, 400); }
   const s = check(key, offers); s.http = status; if (err) { s.ok = false; s.problemen.push('fout: ' + err); }
-  s.overgeslagen = skipped.length;
+  s.overgeslagen = skipped.length; if (fallbackUsed) s.bron = 'terugval';
   report.winkels[key] = s;
   await fs.writeFile(`${OUT}/${key}.json`, JSON.stringify({ store: key, opgehaald: report.tijd, offers, overgeslagen: skipped }, null, 1));
   console.log(key, JSON.stringify(s));

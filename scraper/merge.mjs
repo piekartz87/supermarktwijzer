@@ -38,7 +38,7 @@ for (const [key, s] of Object.entries(report.winkels)) {
   data.meta.bronnen[store] = {
     geldig: froms.length ? `${dfmt(froms[Math.floor(froms.length / 2)])} t/m ${dfmt(tos[Math.floor(tos.length / 2)])}` : '',
     status: `automatisch opgehaald: ${fresh.length} acties, ${s.metFoto}% met foto, ${s.metOudePrijs}% met oude prijs`,
-    bron: BRON[key], bijgewerkt: TODAY,
+    bron: s.bron === 'terugval' && key === 'lidl' ? 'Lidl-folder via folderz.nl (terugval: lidl.nl toonde geen productlijst)' : BRON[key], bijgewerkt: TODAY,
   };
   changes.push(`${store}: ${old.length} → ${fresh.length}`);
 }

@@ -85,6 +85,51 @@ export const STORES = {
       }
       return out;
     },
+    // Terugval als lidl.nl geen productlijst toont: de Lidl-folder via Folderz (foto's zijn uitsneden uit de folder).
+    async fallback(page, today) {
+      await page.goto('https://www.folderz.nl/winkels/lidl/aanbiedingen', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(2000);
+      const rows = await page.evaluate(async () => {
+        const out = [], seen = new Set();
+        for (let p = 1; p <= 45; p++) {
+          let h; try { h = await fetch('/winkels/lidl/aanbiedingen?sort=promo_popular_views_weekly_alpha&page=' + p).then(r => r.text()); } catch (e) { break; }
+          const d = new DOMParser().parseFromString(h, 'text/html');
+          const cards = [...d.querySelectorAll('a.js-offer-link-item')]; if (!cards.length) break;
+          for (const c of cards) {
+            const href = c.getAttribute('href'); if (seen.has(href)) continue; seen.add(href);
+            const L = []; const w = d.createTreeWalker(c, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.replace(/\s+/g, ' ').trim(); if (t) L.push(t); }
+            const img = [...c.querySelectorAll('img')].map(i => i.getAttribute('data-src') || i.getAttribute('src') || '').find(s => /\/uploads\/offers\//.test(s));
+            out.push({ href, L, img });
+          }
+        }
+        return out;
+      });
+      const NF = /silvercrest|parkside|livarno|esmara|crivit|lupilu|pepperts|ernesto|tronic|ultimate speed|auriol|melinera|florabest|powerfix|playtive|meradiso|miomare|crelando|dobar|bebeconfort|babygo|rösle|rosle|leifheit|vileda|habau|rapid|grillmeister|home deluxe|carrera|vtech|graco|osann|roba\b|bayer design|capi europe|güde|gude|philips|braun|russell hobbs|bialetti|mexx|trust|w5 droogmolen|stoffer|fireworks|vuurwerk|nitro|torch|rattle|volcano|orcs|aansteeklont|kerststuk|kerstster|nordmann|theelicht|boeken|spel\b|speel|twister|kinetic|lego|puzzel|pyjama|hoodie|slippers|autostoel|kinderwagen/i;
+      const add = (iso, n) => { const x = new Date(iso + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+      const t0 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(today);
+      const dow = new Date(t0 + 'T12:00:00Z').getUTCDay(); const sunday = add(t0, (7 - dow) % 7);
+      const out = [], seenN = new Set();
+      for (const r of rows) {
+        const days = r.L.find(t => /dag|vandaag|morgen/i.test(t)) || '';
+        let m, from, to;
+        if ((m = days.match(/^Over (\d+) dag/i))) { from = add(t0, +m[1]); if (from > sunday) continue; to = sunday; }
+        else if ((m = days.match(/^(\d+) dag/i))) { if (+m[1] > 6) continue; from = t0; to = add(t0, +m[1]); }
+        else if (/vandaag/i.test(days)) { from = t0; to = t0; } else continue;
+        const name = r.L.find(t => !/^0$|^-\d+%$|dag|^€|vandaag|morgen/i.test(t)) || '';
+        if (!name || NF.test(name)) continue;
+        const k = name.toLowerCase().replace(/[^a-z0-9]+/g, ''); if (seenN.has(k)) continue;
+        const g = classify('', name) || (/max & mila|kattenbrok|hondenbrok|pat[eé]/i.test(name) ? 'huishouden' : null);
+        if (!g) { out.push({ _skip: name }); continue; }
+        seenN.add(k);
+        const ps = r.L.filter(t => /^€/.test(t)).map(t => num(t.replace(/\./g, '').replace(',', '.')));
+        let price = ps.length ? ps[ps.length - 1] : null, was = ps.length > 1 ? ps[0] : null, mech;
+        const pct = r.L.find(t => /^-\d+%$/.test(t));
+        if (was && price && pct && Math.abs(was * (1 - parseInt(pct.slice(1)) / 100) - price) > 0.06) { mech = `${pct.slice(1)} korting`; price = null; was = null; }
+        out.push({ store: 'Lidl', name, brand: null, bt: null, group: g, price, was, mech, unit: null, img: r.img || undefined,
+          url: 'https://www.folderz.nl' + r.href, from, to });
+      }
+      return out;
+    },
   },
 
   // ------------------------------------------------------------------ JUMBO
