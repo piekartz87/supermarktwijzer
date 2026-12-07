@@ -55,9 +55,12 @@ export const STORES = {
   lidl: {
     url: 'https://www.lidl.nl/c/aanbiedingen/a10008785',
     async prepare(page) { // "Toon meer" net zo lang tot alles er staat
-      for (let i = 0; i < 15; i++) {
-        const more = await page.$('button[data-masonry-grid-expander]:not([aria-expanded="true"])');
-        if (!more) break; await more.click().catch(() => {}); await page.waitForTimeout(1500);
+      let last = -1;
+      for (let i = 0; i < 25; i++) {
+        const n = await page.evaluate(() => document.querySelectorAll('.product-grid-box').length);
+        if (n === last && i > 2) break; last = n;
+        await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /toon meer|meer laden|bekijk meer/i.test(x.innerText)); if (b) { b.scrollIntoView(); b.click(); } window.scrollBy(0, 2000); });
+        await page.waitForTimeout(1800);
       }
     },
     extract: `(doc)=>{${LEAVES}return [...doc.querySelectorAll('.product-grid-box')].map(t=>{let imp={};try{imp=JSON.parse(decodeURIComponent(t.getAttribute('data-gridbox-impression')||'{}'))}catch(e){}const a=t.querySelector('a[href*="/p/"]');const im=[...t.querySelectorAll('img')].map(i=>i.getAttribute('src')||'').find(s=>/lidl\\.nl\\/assets\\//.test(s));return {imp,leaves:leaves(t),href:a&&a.getAttribute('href'),img:im}})}`,
@@ -101,7 +104,7 @@ export const STORES = {
         const pm = parseMech(tagText);
         let price = null; const m = tagText.match(/^\s*voor\s*(\d+[.,]\d\d)/i); if (m) price = num(m[1]);
         if (pm.total != null) price = pm.total;
-        const d = s => { if (!s) return undefined; const x = typeof s === 'string' ? s : s.iso || s.date; return x ? String(x).slice(0, 10) : undefined; };
+        const d = s => { if (!s) return undefined; const x = typeof s === 'string' ? s : s.iso || s.date; const v = x ? String(x).slice(0, 10) : undefined; return v && v >= '2000' ? v : undefined; };
         const img = typeof p.image === 'string' ? p.image : p.image?.url || p.image?.src;
         out.push({
           store: 'Jumbo', name: p.title, brand: null, bt: null, group: g, price, was: null,
@@ -123,8 +126,15 @@ export const STORES = {
       const has = await page.evaluate(() => !![...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Vanaf woensdag'));
       if (has) {
         await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Vanaf woensdag').click());
-        await page.waitForTimeout(3500); await scrollAll(page);
-        shots.push(await page.evaluate(`(${this.extract})(document)`));
+        await page.waitForTimeout(3500);
+        let best = null;
+        for (let i = 0; i < 160; i++) {
+          const done = await page.evaluate(() => { const sc = [...document.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 200 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0]; const before = sc ? sc.scrollTop : window.scrollY; if (sc) sc.scrollTop += 500; window.scrollBy(0, 500); return (sc ? sc.scrollTop : window.scrollY) === before; });
+          await page.waitForTimeout(350);
+          if (i % 10 === 9 || done) { const s2 = await page.evaluate(`(${this.extract})(document)`); if (!best || s2.cards.length > best.cards.length) best = s2; }
+          if (done && i > 20) break;
+        }
+        if (best) shots.push(best);
       }
       return shots;
     },
