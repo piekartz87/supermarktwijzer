@@ -1,0 +1,9 @@
+Aldi: 108 → 108
+Lidl: 109 → 109
+Jumbo: 202 → 202
+Plus: 156 → 156
+Dirk: 67 → 67
+DekaMarkt: 188 → 191
+Poiesz: 152 → 157
+Hoogvliet: 166 → 166
+Totaal: 1280

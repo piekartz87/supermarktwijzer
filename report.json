@@ -1,0 +1,131 @@
+{
+ "datum": "2026-12-19",
+ "tijd": "2026-12-19T15:36:32.096Z",
+ "winkels": {
+  "aldi": {
+   "aanbiedingen": 108,
+   "metPrijs": 100,
+   "metOudePrijs": 41,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-14..2026-12-20",
+    "2026-12-14..2026-12-22",
+    "2026-12-07..2026-12-31",
+    "2026-12-16..2026-12-22"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 91
+  },
+  "lidl": {
+   "aanbiedingen": 109,
+   "metPrijs": 100,
+   "metOudePrijs": 59,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-19..2026-12-20",
+    "2026-12-19..2026-12-23",
+    "2026-12-19..2026-12-22",
+    "2026-12-19..2026-12-25"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 106,
+   "bron": "terugval"
+  },
+  "jumbo": {
+   "aanbiedingen": 202,
+   "metPrijs": 94,
+   "metOudePrijs": 0,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-14..2026-12-20",
+    "2026-11-25..2027-01-12",
+    "2026-12-14..2026-12-27",
+    "2026-12-14..2027-01-03"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 8
+  },
+  "plus": {
+   "aanbiedingen": 156,
+   "metPrijs": 100,
+   "metOudePrijs": 93,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-16..2026-12-20",
+    "2026-12-16..2027-01-19",
+    "2026-12-16..2026-12-31",
+    "2026-12-16..2027-01-12"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 4
+  },
+  "dirk": {
+   "aanbiedingen": 67,
+   "metPrijs": 100,
+   "metOudePrijs": 75,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-13..2026-12-19"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 1
+  },
+  "dekamarkt": {
+   "aanbiedingen": 191,
+   "metPrijs": 100,
+   "metOudePrijs": 77,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-22..2026-12-28"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 21
+  },
+  "poiesz": {
+   "aanbiedingen": 157,
+   "metPrijs": 100,
+   "metOudePrijs": 0,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-13..2026-12-19"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 27
+  },
+  "hoogvliet": {
+   "aanbiedingen": 166,
+   "metPrijs": 100,
+   "metOudePrijs": 87,
+   "metFoto": 100,
+   "geldigVandaagOfLater": 100,
+   "week": [
+    "2026-12-16..2026-12-27"
+   ],
+   "ok": true,
+   "problemen": [],
+   "http": 200,
+   "overgeslagen": 4
+  }
+ }
+}
