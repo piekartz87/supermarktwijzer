@@ -1,0 +1,9 @@
+Aldi: 113 → 114
+Lidl: 99 → 99
+Jumbo: 175 → 175
+Plus: 157 → 157
+Dirk: niet vervangen (te weinig aanbiedingen (48)) — vorige gegevens blijven staan
+DekaMarkt: 84 → 90
+Poiesz: 130 → 132
+Hoogvliet: 122 → 122
+Totaal: 950
